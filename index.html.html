@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sílabo Institucional – UNANDES</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1A2B6B;--blue-mid:#2952A3;--blue-light:#D6E0F5;--blue-pale:#EEF2FF;
+  --green:#6AB04C;--green-dark:#4a7d36;--green-light:#EAF5E1;
+  --gray:#F4F5F8;--border:#D8DCE8;--text:#1A2535;--muted:#5A6780;--white:#fff;
+  --radius:10px;--shadow:0 2px 16px rgba(26,43,107,0.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Source Sans 3',sans-serif;background:#ECEEF5;color:var(--text);font-size:15px;line-height:1.7}
+
+/* TOP BAR */
+.top-bar{background:var(--blue);padding:7px 0;text-align:center}
+.top-bar span{color:rgba(255,255,255,0.65);font-size:11px;letter-spacing:1.8px;text-transform:uppercase}
+
+/* HEADER */
+.header{background:white;border-bottom:4px solid var(--green);padding:1.25rem 2rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.header img{height:80px}
+.header-text h1{font-family:'Merriweather',serif;font-size:19px;font-weight:700;color:var(--blue);line-height:1.3}
+.header-text p{font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:0.3px}
+.header-text .badge{display:inline-block;background:var(--blue);color:white;font-size:10px;padding:2px 8px;border-radius:10px;margin-top:5px;letter-spacing:1px;text-transform:uppercase}
+
+/* PROGRESS */
+.progress-wrap{background:white;padding:12px 24px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;font-size:12px;color:var(--muted)}
+.progress-top strong{color:var(--blue);font-size:13px}
+.pbar-bg{height:6px;background:var(--border);border-radius:8px;overflow:hidden}
+.pbar-fill{height:100%;background:linear-gradient(90deg,var(--blue-mid),var(--green));border-radius:8px;transition:width 0.5s ease}
+.steps-nav{display:flex;gap:4px;justify-content:center;margin-top:9px;flex-wrap:wrap}
+.step-btn{padding:3px 8px;border-radius:20px;border:1.5px solid var(--border);font-size:11px;cursor:pointer;background:white;color:var(--muted);transition:all 0.2s;font-family:'Source Sans 3',sans-serif;white-space:nowrap}
+.step-btn.active{background:var(--blue);color:white;border-color:var(--blue)}
+.step-btn.done{background:var(--green-light);color:var(--green-dark);border-color:var(--green)}
+
+/* MAIN */
+.main{max-width:800px;margin:1.75rem auto;padding:0 1rem 4rem}
+
+/* SECTION CARD */
+.section-card{background:white;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.75rem 2rem;margin-bottom:1.5rem;border-top:4px solid var(--blue-mid);animation:fadeUp 0.35s ease}
+.section-card.green-top{border-top-color:var(--green)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+.section-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:1rem;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.section-num{min-width:32px;height:32px;background:var(--blue);color:white;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;font-family:'Merriweather',serif}
+.section-num.green{background:var(--green-dark)}
+.section-title{font-family:'Merriweather',serif;font-size:15px;font-weight:700;color:var(--blue);line-height:1.3}
+.section-subtitle{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* INSTRUCTIVO BOX */
+.instructivo{background:var(--blue-pale);border-left:4px solid var(--blue-mid);border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:1.25rem;font-size:13px;color:var(--blue);line-height:1.6}
+.instructivo strong{font-weight:600}
+.instructivo .ejemplo{background:white;border:1px solid var(--blue-light);border-radius:6px;padding:8px 12px;margin-top:8px;font-style:italic;font-size:12px;color:#3a4a7a}
+
+.instructivo-green{background:var(--green-light);border-left:4px solid var(--green);border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:1.25rem;font-size:13px;color:var(--green-dark);line-height:1.6}
+
+/* FIELDS */
+.field-group{margin-bottom:1.1rem}
+.field-label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px}
+.field-hint{font-size:12px;color:var(--muted);margin-bottom:5px;line-height:1.4;font-style:italic}
+textarea,input[type=text],input[type=email],select{width:100%;font-family:'Source Sans 3',sans-serif;font-size:14px;color:var(--text);background:var(--gray);border:1.5px solid var(--border);border-radius:7px;padding:8px 11px;transition:all 0.2s;line-height:1.6}
+textarea{min-height:80px;resize:vertical}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--blue-mid);box-shadow:0 0 0 3px rgba(41,82,163,0.10);background:white}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+@media(max-width:540px){.grid2,.grid3{grid-template-columns:1fr}}
+.req{color:#C62828;margin-left:2px}
+
+/* BLOCK CARDS */
+.block{background:var(--gray);border-radius:8px;padding:1.1rem 1.25rem;margin-bottom:1rem;border-left:4px solid var(--blue-mid)}
+.block.b2{border-left-color:var(--green)}
+.block.b3{border-left-color:#7B55D6}
+.block.b4{border-left-color:#C17F24}
+.block-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.9px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.block-title span{background:var(--blue);color:white;border-radius:4px;padding:1px 7px;font-size:10px}
+.block.b2 .block-title span{background:var(--green-dark)}
+.block.b3 .block-title span{background:#7B55D6}
+.block.b4 .block-title span{background:#C17F24}
+
+/* EVAL INFO BOXES */
+.eval-box{background:var(--gray);border-radius:8px;padding:1rem 1.25rem;margin-bottom:1rem}
+.eval-box-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--blue);margin-bottom:10px;border-bottom:1px solid var(--border);padding-bottom:6px}
+
+/* NAV */
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem;gap:12px}
+.btn{padding:10px 20px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:'Source Sans 3',sans-serif;transition:all 0.2s;border:1.5px solid var(--border);background:white;color:var(--text)}
+.btn:hover{background:var(--gray)}
+.btn-primary{background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 2px 8px rgba(26,43,107,0.2)}
+.btn-primary:hover{background:var(--blue-mid)}
+.btn-success{background:var(--green-dark);color:white;border-color:var(--green-dark)}
+.btn-success:hover{background:#3a6028}
+.step-lbl{font-size:12px;color:var(--muted);text-align:center;max-width:200px}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(5,10,30,0.65);z-index:999;align-items:center;justify-content:center;padding:1rem}
+.modal-bg.show{display:flex}
+.modal{background:white;border-radius:14px;padding:2.25rem 2rem;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.25);animation:popIn 0.3s ease}
+@keyframes popIn{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
+.modal img{height:60px;margin-bottom:14px}
+.modal h2{font-family:'Merriweather',serif;font-size:18px;color:var(--blue);margin-bottom:8px}
+.modal p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:1.25rem}
+.modal-btns{display:flex;flex-direction:column;gap:8px}
+.add-btn{display:flex;align-items:center;gap:8px;padding:10px 16px;border:2px dashed var(--border);border-radius:8px;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;width:100%;justify-content:center;transition:all 0.2s;margin-top:4px;font-family:'Source Sans 3',sans-serif}
+.add-btn:hover{border-color:var(--blue-mid);color:var(--blue);background:var(--blue-pale)}
+.warning-box{background:#FFF8E1;border:1.5px solid #F9A825;border-radius:8px;padding:14px 18px;margin-top:1.25rem;font-size:13px;color:#5D4037;line-height:1.6;display:flex;gap:10px;align-items:flex-start}
+.warning-box .wi{font-size:20px;flex-shrink:0}
+.tip{margin-top:12px;font-size:11px;color:var(--muted);background:var(--gray);border-radius:6px;padding:8px 12px;line-height:1.5}
+hr.divider{border:none;border-top:1px solid var(--border);margin:1.25rem 0}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+<div class="top-bar"><span>Universidad de los Andes – UNANDES · Sílabo Institucional / Plan de Asignatura</span></div>
+
+<div class="header">
+  <img id="logo-img" src="" alt="UNANDES">
+  <div class="header-text">
+    <h1>Sílabo Institucional / Plan de Asignatura</h1>
+    <p>Universidad de los Andes – UNANDES · Complete cada sección siguiendo los instructivos</p>
+    <span class="badge">Versión V1.0 · Octubre 2025</span>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-top"><span id="step-label-top">Sección 1 de 10</span><strong id="pct-label">10%</strong></div>
+  <div class="pbar-bg"><div class="pbar-fill" id="pbar" style="width:10%"></div></div>
+  <div class="steps-nav" id="steps-nav"></div>
+</div>
+
+<div class="main" id="main-content"></div>
+
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <img id="modal-logo" src="" alt="UNANDES">
+    <h2>¡Sílabo generado exitosamente!</h2>
+    <p>Su Sílabo Institucional está listo. Descárguelo en el formato que prefiera.</p>
+    <div class="modal-btns">
+      <button class="btn btn-primary" onclick="downloadWord()">📥 Descargar en Word (.doc)</button>
+      <button class="btn btn-success" onclick="downloadPDF()">📄 Descargar en PDF</button>
+      <button class="btn" onclick="document.getElementById('modal').classList.remove('show')">✏️ Seguir editando</button>
+    </div>
+    <div class="tip">📌 El archivo se guardará como: <em>Silabo_[Asignatura]_[Docente].doc / .pdf</em></div>
+  </div>
+</div>
+
+<script>
+const LOGO_B64 = '/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCADzALoDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD4o/aM8Z+Ibb49/EuKHX9UiiTxHqKpGl7KFUC4kwAA3Ar99/gvK83wd8CSSO0kj6DYMzuclibdMknua/nw/aS/5OA+J3/Yyal/6UyV/Qb8ETn4MeASOn/CP6f/AOk0dfW51FKhQsv6sjlov3pH5F/8FWfE+s6V+1xfW9jrGoWUA0axYRW11JGuSr5OFIFc/wDErxVrcf8AwT0+Dd2us6gt3L4q1dJJxdyCR1G7ALZyQKu/8FZz/wAZg3//AGBbD/0F65/4mjH/AATo+C3/AGNesf8As1erQjH6vhdOq/KRk2+aRyX7Kn7Xniv9nD4r2PiKTUb/AFrQJ8W2r6XcXLyCe3J5KbiQJE+8p+oPBNfvd4J8aaN8RfCWleJfD19FqWi6pbrc2t1Ecq6MP0I6EHkEEHpX4H/Az9nG/wDjz8E/ifqfh61a78UeEJbLUYbaMZe6tXWYTxKO7AIrqO+0jqa9w/4JmftnyfBfxlD8NvFt43/CEa9chbOeZuNMvXOAeekchwG9Gw396uPNcFDEKVWh8UNGvLf+v+AXSm42UtmfO/7TnjHX7X9oj4oRQ67qcUUfiPUFSNL2RVUC4fAADYAr9/Phe7S/DTwk7sXdtItCzMcknyU5Jr+e39qVSn7SHxUVhgjxLqPH/bw9fuF8Rvi3D8Df2OpPGjuq3Gm+GLb7IrH79y8CJCv4yMv4ZrDN6fPTw8ILV/5Iqk9ZNn5Uft/fHbXPi5+1nr2n+HdXvo9N0maPw9YQ2V06JJIjbZGAUgEtMzjPoBWP+yj8ZPE/7Ov7Xeg2/irVr/7NbapJ4f1q2u7p5I41dzC7EMcfI+1s/wCzUP8AwT1+GE3xn/a48Kfb1a8tNKnfxBqEkg3bvJO5d3+9M0f5mun/AOCpvwnPw2/ao1LV7aIw6f4rto9YiZeB53+rnH13pu/4HXr2oqSy6y+D+v8AMxvK3tPM/bvVD/xLLsg/8sXII/3TX8013478TRahOyeJNYRllYqVv5QQQ3BHzV+9P7IHxjHxz/ZX8L+JZZhNqaac2n6ic8i6gUxuT7tgP9HFfg34Is7XUfihoFpfQi4sbjWYIbiE9HjadVZfxBNeXklP2TrxqL4f0ua1nflsfsz/AME6/wBs6L9o/wABf8Iz4lu0HxE0CFVud5AOo24wq3K+rdA49cHo3HmH/BZfWdQ0b4efDZ9Pv7qwd9WuQ7Ws7RFh5I4JUjNfCHxR8EeOf2CP2nc6ZcTWd7pN0b3RdRI/d39kzELu7MGXKOvruHoa+j/+CiH7QWiftM/su/B/xroo8h5NXurfULEnLWV2tuu+I+o5yp7qQaI4GNLG0q9HWnN/do9P8vuDnbg4vdHmP7OnirW7j9jH9p65l1nUZbm3h0XyZnu5GePN02drE5Ge+K+evh/F8Svih4ptfDnhK+8Qa3rt0HaCytdQk8xwilmIy4HCgnr2r3H9m7/kyf8Aal/646J/6VNUX/BL/wD5PR8Ff9cL/wD9JJa9dyVGOIqKKfK7/wDkqMtXyq5x/iC8/aS/Zrvba91m+8feCiz4iuLq6uBbyN/d3FjG305r76/4J/8A/BR7UvjB4ltPhv8AE5rc+JblSNK12FBEt8yjJhlQfKJCASGXAbBGAcZ+4vi54D0f4m/DPxL4Z160ivNL1GxlhkSVQQp2na49GU4YHsQK/nK8Ba3eeD/iF4e1bT5WS+0zVLe4hkjODvSVSCPyrzKLo5vQmp01Gceq/r8DSV6UlZ6Hsf7avi7XbL9rH4qwW+ualbwR67OqRRXkiqo44ADYFXPDv7J/7TXi3QNO1vSPDXii+0rUbeO7tblNVULLE6hkYAzA4IIPIrm/2228z9rX4rNgjdrkxwe2QK9j8Bf8FXfix8O/BGg+FtO0TwrLYaLYw6fbyXFtOZGjiQIpYiUAnAGcAV6bVeOHpPDQi3ZXv6Iz0cnzM+pPgX4y8c/sKfsK+MvEHxF0S8i8Vprkg0vT9VuRKZnmjhSIsyu3yAq7EA5wh9a+GPDmr/tD/tx/Ei9tNL17WfEerrG13NCuo/Y7Kzi3Y4XcqIuSAABk+/NfoFJb+L/+Ckn/AAT9nubpNM07xlJqclzYw2oaK1kktpWVUJZmK70LDJOASD0r82dA1T41fsUfEGbUbaz1jwFryobaY3lnm3uY9wO07gY5UyAQQT6g1wYGKmq0ko+2u9HsttvLfYuelux9Pfs8/B/9rb4O/tE+DfCl7qXiPQ9F1G7El5dS3f8AaWltaxjfNklnjDbQQAdrZYYr9f6/Kf4E/wDBYzW49ZsdN+K3hyxudMldY5dc0QNFLACceY8LFg4HU7Spx0B6V+qFhfW+qWNve2kyXFpcxrNDNGcrIjAFWB7ggg18/mir+0i69NRdumz8zeny2913P5+v26fh5qHw4/as+IthfW7wxX+py6raORgSwXDGRWU9+WZT7qRX3R+zj/wVe+HHhT4MeG/D3jnTtdtPEOh6fFp7PYWi3EN0sSBEdTvBUlVGQw4Oea+pvjj8J/gX+1X4RvrjxZe6Pqtr4eaSKbX9P1GOObSmHLq06nCAdSj5Hcivl60/4I8/C7xZaW+r+G/ifrlzol2vmW88AtrqORPVZFADD3r1HjMHi8PCni0049k+3+XQz5Jxk3Dqfnz+1p8ex+0n8dfEHjuKxk0ywuhFb2dpMwaSOCJAi7yONxwWIHALY5r6A/ai+HmofDP/AIJ8/s86Xqtu9pqNxqV7qM0Ei7Wj89XlQMOx2MuRX2v8Kf8Agmj8CfgXr+lazrl1P4n1b7SiWH/CTXcS27XHVAkChVd+MhTu6dK9R/a6/ZE0j9rjw34e0fVvEF74ei0e7e7jksYUkMhZNm0hugxVzzTDqpRp07qnDrbyaQlTlZt7s+M/+CJ//H98Wf8Arnpv87iuF/4Ke/sVn4XeIp/it4MsdnhPVp86tZ264XTrtj/rAB0jkP4K5x0YV95fsg/sTaL+yFN4nk0jxNqHiE66tusgvoI4/K8rzMbdvXPmHr6V794o8MaX408O6loOt2MOpaRqMD211aTruSWNhggj/OK8+eZKlj5YilrF2v5q39WNFTvDle5/M74m8QX3ivWL7V9TnNzqN43mTzt1kfABY+5xkn1zX6Nf8FRPjL9l+DHwe+F9lPh7vS7XW9RRT/yzSFY4FP1YyN/wAV32vf8ABGr4eWYv7+T4l61pWlxl5ibiC32W8XJ+aRscKOrHHTNdp8XP+CYHhn49+K4/F978TdWMUmn2lpaLaW0EkCW0MCRx7GzyCFLZ7lia9ermOCq1qVTmdoX6PeysYqnNRa7n5t/s+eB/2h7KwufFfwd0bxZFaXwaym1XQIiFmCMCYy3fDY49avfHzwP+0vrvh6PxD8XdG8Y3mj6MCE1DXoi0doJGVT83YM2wfXFftT+y74I8HfDX4J+H/C3gbXrbxNoWkiW3/tS2ljkE83mM0rMUJXduY5HbpXUfFz4aab8Y/hn4l8Fau7xafrllJZySxgF4tw+V1B4yrAMPcVxvOksRzeyVr7/at/wxfsfdtc/Mr/gj78ZPsGo+Pfhjez4i1C0OtacjH/lqi+XOo9yhjb/gBr4I8A/8lX8N/wDYdtf/AEoWv1d+Cn/BN7wL8E/jtouo6H8X76fxfpEZvm0OSO3E0tq6mN98YO4RsHK7sYyap6J/wRz8H6J4n0/Wk+Iuuyy2d7HeLE1lAFYpIHCk+mRiuqOYYOnWq1FJ++l0e9mv8ifZzaS7H0T+2j+ylpX7VXwqn0kiK08V6aGudE1Nx/qpscxOf+ecmAGHbhuor8IPEsPiTwMdZ8B63DPpr2epCS80y4GDDdRK8eceu1yMjqMe1f0k6Z4w0LWtb1TR9P1ixvdW0soL+xt7hHmtS4yokQHKZHIzjNfM/wC1V/wTs8D/ALUfjKz8VXOrXvhXXUh+z3lzpsMbi9UY2GQN/EoyN3cYB6CvNyvMlhf3Nf4d15P/ACZpVp82sdz82P2bv+TJ/wBqX/rjon/pU1cH+xP8YfDvwG/aO8N+NfFTXSaJYRXSTGzh86XMkDouFyM/Mwr9OPAP/BN/wb8PPhh8RvhjF8Qr+5fxzFZmZ5ooFubdbeUyBo4wfmBOQSfSvPP+HK/gz/opWv8A/gDBXqLMsHNVoVJO032e1kjL2c1ZroYX7Sn/AAVz8N674B1jw78LdF1VtV1O2e0Os6tGkCWqOpVnjjDMzPgnGcAHnnGK+NP2Hf2eNV/aF+Pfh6wgtJH8O6RdRajrN7tPlxQRsGCFum6QqFA68k9Aa/Qrwv8A8EbvhRpV5HNrXijxPr0SnJtxLDbI/sSibsfQivsz4XfCPwf8FvC8Xh7wVoNpoGlRncYrZfmkbu8jnLO3+0xJrheYYTB0JUsEm3Lq/wCvuL9nOcrzPwX/AG3/APk7n4s/9h6f+lfafwh/bK/ZI8MfCrwho/iTwLBeeILDSba21C4bwpBMZLhIlWRt55bLAncetel/FP8A4Jd+BPjt8WPFvjEfE3UIr/Vr57y5sbGK3mW2Zjjb1z2PX0rm/wDhyv4M/wCila//AOAMFdU8bga1GnTqTknFLa66JEqE4ybSO18c/wDBQf4XfDj9lq58W/CXSYLKa61KbSNF0abTls4zdhUklmaJCB5aLIrEjGSQO+ar/DX/AIKqfBT4k+B1g+Jdq/hvV/K23um3WnvfWc7Y5MRVWyp/uuAR05616R4B/Yd+Ffwd/Z61vwH43uoPFXhE3susT6jrypbGyZo0QusikeXtCA7gR1OeK8Wv/wDgjz8KfFnkav4W8f69aaLeIs9uI2gvInjYZUpJtGVIIwea8yDy2SkpuSd3aXdf18zV+06H5nfHLV/DHj/43+J774caHLpvhnVNRI0jS0h2vhsKAsYzt3PkhB03Adq/fH4QfDvV/C/wm8E6NqN/JFqGnaJZWdxHknbJHAiOPwINeV/s7/8ABOb4Tfs8a7b+IbS2vPFHia2O631PW3WT7M396KNVCK3+0QSOxFfUtTmePp4lQp0b8ser3fQKcHG7fU/Jz4PeMdB8M/sq/th6Hq2r2OnaxLrWqLHp9zOsc8hdTGgVCctlwV4HUV6N8Ffjd8UvCfhL9m74TeALfw/FceKfBc999r1+GVltpEaVlk+RgSoRc7cckjkCvqnxz+w/8D/iT40uPFfiH4fadfa5cyedcXAkliW4f+9IiOFYnuSOe+a7mf4IeCp/H3hjxl/YkcOv+GrF9N0maCR447W2ZSpjWNSExgkDI47VNXG0Jp+63fXXZPlSXXXVXGoSR8B6t+0prPxo+HXwU1bxz4Y8O6p4isviwvh6WYRTLDG8W0i4iVZBhvn6NuU7QcV30v7bfxQi8dXHwc/szRT8X/8AhN10aFvskv2M6MY/N+2lN+chBn72MHpX0lZ/sffCiw0zTNPg8MlLTTfELeKbVPts58vUTjM2d+T90fKfl46V1jfA/wAEt8Xl+KB0KE+OFsf7OGq723eT0xtzt3Y+XdjOOM4rOeJwr0UNFe3rfTrt3+Q+WXc+MB+3P8ZPFPjLX9U8HeCJdb8K6J4mbQTolvoU80tzDG22WVr0SBIpu4i2HgjJPfv/AA3+0X8a/iJ+0N8TvB/hnTvCsXhbwLqcLXl3qfmRXElq0bN9nX5ivmMVb942FUL717PrP7IHwi1/x6/jG98HW765JdpqEzR3E0cE1ypys0kCuI3cHncVJJ65rptE+BXgjw9rvjjV7PRVW+8bY/t5pJpHW8ARkwVZiFG12GFA61E6+Ft7lPp+N159r6goy6s+Gpf2p/H3jf4VfGLw/wDFe10O21qDwjeamvgi90O6tHKCQKrpcCYpcQFTyyFWzjHAJrZ8I/tF/ETUNR+Dvwp+Gw8HeCrc/D608R3k2uxytbSIUwLaH59wUAdck/eJPy8/THh/9ib4L+FtM8Q2Ol+CoLWDXrBtLvmN3PI5tGIJhR2kJjQkDhCOgq74n/Y8+D3jTTfCdjrvgiy1ODwtax2OlGeSXfDbp92JmDAyJ/suSOvqa1eJwmyhp6aLS21+4uWXc+Dv2b/j941+GP7P3wp8D+BDoNl4j8deMdYtRrGubpLGzSKVC2ApG4sXGPp0yRj0nxF+3l8UvBngD4xPqdn4V1DxR4W8Sad4Z0260tZDYCS4WTfPIWfLAeXwOME4OcV9QXv7F/wa1L4cWfgS58E2s3hizvpNRtbRp5g1vcSHLukgfeue4Bx044FWdI/Y/wDg/oXhXxR4ZsvA9hFoHiZoX1TTy8jRTNEMRsoLfIVzkFcHPPWqnisJOTlKF23fbzvvftpb8dQ5ZLqfMvwDi8ew/wDBRrUV+JN9oGp+Jx8PF33fhzcLeSM3MZQlW5V+SCOhABHBr2j9tH4/+Lvg6vw58OeB/wCybPxD421saTFq+ugtZ2Kjbl3AIySXGM9geDxXffDH9lb4X/BzxOniLwf4Xi0fWVsDphu1uZpGeAuHKtvc7jlV+Y84AGcDFdF8Wvgv4L+OfhlfD/jnQLfX9LSUTxxTlkaKQAgOjqQynBI4IyDiuapiKM68ZuN4pJbdk+l/wuUotJo/OXw98e/Fv7OHj79qbxhqcGi+J/G4vdB03zNK3/2c9zKkiCUjO4KAMlM53fLnvX1j+yv8bvir458d+I/DHxC8MXUenWlnFe6f4jfQ5dJEjMVD28kEkj4I3ZVg3zBScV3fhz9j74O+E9H8TaTpngXT4dK8SQQW+q2LtJJDcJCD5eVZjtYEk7hg55znmt74Tfs9eAPgfLqU3g3QF0u61EIt1dSXM1zNKqfcUvK7NtXPABxWmIxOHqwlaHvaWfoku+mz77ijGSe58s/EbVrHRP8AgrD4Eu9RvLewtV8EzBp7qVY0BP2kAFmIFWfjd+1/8Sz8VviLoHwzm8Habonw70SLW7+48SM7yawrxiXZbFGAC7TgN3JHPIFe+/GH9j34S/HvxPD4h8c+FF1vV4bZbNLhrueLESszBcI6jq7c4zzVXxV+xN8E/G0Ph6PW/AVhfDQbOLTrFmllVltohiOJ2VwZFUdA+aI4jDPkdRNtRttpp13V+3luHLLWx83fET9uT4nHSPAPjDSNM0/wb8PdX8P2+p6hrl/pM+rRW15JIUME4hkV4IvlyshU7gwIz0H1j8c/jBa/Cn9nvxP8QftMM62Wjtd2ksf3JpnQCDbnszumPY1leOf2O/g78R9bs9V1/wAEWV5d2tvDZoscssMTQQ/6qJoo3VGReykEV13xS+DHhD4y+CB4Q8WaV9v8OeZFL9gimeBCY+UH7sqdo4+XpwPSsZ1MNJ0+WNknr6X9dWNKWp+Wv7A/xI8KfCz9ov4bQ6T4mGr3PxA0GWx8UxMki/Z9WaeSaEEsAGJGxMrkZZvWvW5v26/jpF8Mj8TTY+Dx4T0vxo3hm8sfs8/2u8UuMMp37YwqkDOSSTnGBivuDxx+z18P/iGvhoaz4dgdvDl5Hf6XJau9s9tNHjYwaMqSBgcHI4HFYUv7Ivwrm+Hl14Hfw0T4ZutYOvS2X2yf5r0kHzN2/cOR93OPauupjMNWn7ScLt2Tvrpd7bdGvuJUZJWufH/7SX7QHxM+L9h+0p4c0i98J6H4B8E2L6Xeabqwcajf70bdLE4bCnKnaCMHKr1OQ7TP2rfiN4W8O/DT4Y/DjR91zpnw707W7q7/ALEm1WS4doFEcQijkTy4ugaUk4J6cV9cePv2NPg18T/F174n8S+BbDUtdvbc21zdmSVDKuzYGZVYKXC4AfG4YHPAqfxb+yJ8JfHGk+H9P1jwjFPFoNgul6fLDdTwTxWijAgMsbq7pj+FiR19TSWKwvLGDhovLrZLvrqn238g5ZXvc+bfip+2D8bNC8HfD/xD/wAIpB4C0q80iS98S6hfaPNqn9m3KytGqyQRyLJFbuEDiUg8Pxkqc/ang/xVaeIvCOiasNRs70X9jBdC5tMrDNvjVt6BvmCnOQDzgjNeaeL/ANjH4NeOY9Fj1fwRayxaPYpplnHBcTwKtqjFlhYI4DoCScNnkmvX9N0iy0fTrWwsbSG0srWJIILeJAqRRqAqqoHQAAAD2rgr1KE4RVKNnrf9OrLSaep+WP7U/wDwUs+MHwe/aE8ceDNAXw8dG0e+Fvbfa9PaSXb5aN8zCQZOWPavK/8Ah7t8eP7nhb/wVv8A/Ha8n/b7/wCTxvip/wBhQf8AomOvn+vu8Pl+ElRhKVNXaX5epwyqTUmrn2x/w92+PH9zwt/4K3/+O0f8Pdvjx/c8Lf8Agrf/AOO18T0V0f2bg/8An0v6+ZHtJ9z+iT9kL4q658bv2c/BnjbxGLYa1q0EslyLOIxxZWeRBtUk44Qd69ir5s/4Jx/8mW/DP/r1uP8A0qmr6Tr83xEVGtOMdk3+Z6UdUgooornKCivgL/grB+0P4z+C+h/D/TPA/ii78NX+qz3c13JYMqyvFGsYUbiCQNznpjOPavhH4f8A/BSH4/8AgG8SX/hOJfEdsDl7TX4Eukcem7Acfgwr28PlFfE0VWg1r0ZjKrGLsz966K/PL4Ff8Fg/BviqW3034m6DN4NvXIU6rYFrqxJ9WXHmRj8HHvX3n4Q8aaD4/wBCt9a8NaxZa7pNwN0V5YTrNG34qevt1FedXwtbDO1WLX5feaRkpbM2qKKK5SgooooAKKKKAON+L+p3ejfDzVryxuJLW6jVCk0Rwy5dQcH6GvmP/haHi7/oYtQ/7/GvpP44/wDJLtb/AN2P/wBGLXyJX4Dx/jcVhsypwoVZRXItFJrq+zREjqP+FoeLv+hi1D/v8aP+FoeLf+hi1D/v8a5eivzL+1cw/wCgif8A4HL/ADJuzqD8UPF2P+Ri1D/v8a+mPC2q3l34Z0iea5kkmks4Xd2OSzFAST+NfH56V9beDv8AkUdE/wCvGD/0Wtfp/AuNxWIrYhVqspWUd5N9X3bKifht+3u279sT4qf9hbH/AJCjrwKvfP29f+TxPir/ANhf/wBpR14HX9q4X/d6fovyR5s/iYUUUV1EH75/8E4/+TLfhn/163H/AKVTV9J182f8E4/+TLfhn/163H/pVNX0nX5Niv8AeKnq/wA2etH4UFITgUtfFP8AwUt/bAg+Bfw2m8EeHL4Dx54lt2iBhb59Os2yrzH0ZhlU98t/DU4ehPE1VShuwlJRV2fnf/wUX+PsPx5/aS1aXTLgXHh3w6n9jadIhysuxiZZR6hpC2D3VVr5foor9Uo0o0KcaUdkrHlyfM7sK7/4O/Hrx58BPEC6x4G8R3eiTlgZrdG321wB/DLE2VcfUZ9CK4CitJwjUi4zV0JNrVH7J/srf8FVfB/xUez8PfEqK38EeJ5Nsceobz/Zt2/T77cwsfRyV/2u1feEUqTxJJG6yRuAyuhyGB6EHuK/mCtrKe9Mi28Ek5RDIyxqWIUdSQOw7mvrH9kL/gol42/ZuuLTQtaefxf4AyFOmXEubiyX+9bSHoB/zzb5T229a+Rx2SLWphfu/wAv8mdcK/SR+59FcR8IPjP4Q+O3gy18UeC9Yh1fS5+G2/LLbvjmOVDyjj0P1GRg129fHyi4txkrNHZuFFFFSBwnxx/5Jdrf+7H/AOjFr5Er67+OP/JLtb/3Y/8A0YtfIlfzp4jf8jSn/gX5siW4UUUV+VEgelfW3g7/AJFHRP8Arxg/9FrXySelfW3g7/kUdE/68YP/AEWtfrHh/wDx8T/hj+bKifhr+3p/yeJ8Vf8AsL/+0o68Dr3z9vT/AJPE+Kv/AGF//aUdeB1/cOF/3en6L8kebP4mFFFFdRB++f8AwTj/AOTLfhn/ANetx/6VTV9J182f8E4/+TLfhn/163H/AKVTV0H7WX7Wfhb9lPwE+ras6X/iG8Vk0nQ43xLdyD+Jv7sanG5/wGSQK/Kq1OdXFThBXbk/zZ6qaUbsp/tiftdeHf2Ufh8+oXRi1HxXqCNHo2i78NPJ/wA9HxysSnGT36Dk8fg18QviBr3xU8Z6t4q8T6hJqeuanMZ7i4k9T0VR/CqjACjgAAVpfGD4v+KPjp4+1Lxh4u1BtQ1a9bp0jgjH3Yol/hRRwB+JySTXF197l2XxwULvWb3f6I4KlRzfkFFFFewYhRRRQBoaBr+oeFdbsdY0m6kstSsZlnt7iM4ZHU5B9x6joRwa/Vzxh+wB4A/a8+D/AIb+JHgX7J4A8ca1pNvqNza2if8AEunnkjDOHhX/AFWWzhk/FTX5J10HhX4geJ/Aurw6r4d8Rapoeow4CXNheSROAOgyp5A9DxXnYvD1arjOhPlkvx8maQklpJXPZ/DfiP4y/wDBPH41Ms1rPoeprgXWnXBL2Gr24PqPlkU84dfmU+hyK/Zv9l/9qTwj+1N4CTXvDs32XUbcLHqejTuDPYykdD/eQ87XHBHoQQPxa+Kn7anj/wCOXwti8F/ECHSPE7WsyT2Ov3FmI9RtWH3gsiEKQw+Vsrz9QDXCfAn45+Kf2ePiLp/jDwndmC8tzsuLVyfJvICfmhlUdVP5g4I5Febi8uljaXPOKjVXbZ/1+HoaxqKDstj+kSivLv2cv2hvC/7S/wANLHxd4Zn278RX2nSMDNY3AHzRSD9Q3RgQRXqNfBThKnJwkrNHcnfVHCfHH/kl2t/7sf8A6MWvkSvrv44/8ku1v/dj/wDRi18iV/OPiN/yNKf+BfmyZbhRRRX5USB6V9beDv8AkUdE/wCvGD/0WtfJJ6V9beDv+RR0T/rxg/8ARa1+seH/APHxP+GP5sqJ+G37ew2/tifFT/sLZ/8AIUdeBV79+3x/yeL8VP8AsK/+0Y68Br+4cL/u9P0X5I82fxMKKKK6iD9l/gX8f7b9mf8A4JieDfHU+myavNbW0lva2aNtWSeS8mWPe3ZAeSRzgcV+Tfxe+L3in45eO9Q8XeL9SfUtXvG+kcEY+7FEvRUXsB9Tkkmvvr4jf8oafBX/AF+Qf+nCavzSrwMrowTq1re85SV/K50VZPRBRUkcEkyyMiFljXc5HRRnGT+JH51HXvnOFFFFABRRRQAUUUEgdTigAoqeKxuZ13RW00i+qRkj9BUUiNC+yRSj/wB1hg0gPZv2Uv2oPEX7LHxNt/Eeks95o9wVh1fSC+EvYM8+wkXJKt2PHQkV++/w0+JGgfFzwNo/i7wxfJqGiapAJ4Jl4I9UYfwspypHYg1/NBX6Hf8ABID49aloHxQ1L4VXkzz6FrtvLqFlExyLe7iUF9voHjBz7ovvXzOc4GNWm8TD4o7+a/4B1Ualnys/T344/wDJLtb/AN2P/wBGLXyJX138cf8Akl2t/wC7H/6MWvkSv448Rv8AkaU/8C/NnXLcKKKK/KiQPSvrbwd/yKOif9eMH/ota+ST0r628Hf8ijon/XjB/wCi1r9Y8P8A+Pif8MfzZUT8N/2+P+Txfip/2Ff/AGjHXgNe/ft8jH7YvxU/7CoP/kGOvAa/uHC/7vT9F+SPNn8TCiiiuog/S34jf8oafBX/AF+Qf+nCavzVhhkuJo4oo2llkYIkaKWZmJwAAOpJ7V+q9l8J/FXxq/4JNeAvC3g3SX1nXLi5ikS1SRI/kW/mLMWcgAAc9a8vtP2Urb9gL4YXnxg+JN7p2s/EUAWnhPw/bHzbe1v3B2zyMwHmNEMvwNo29SSCPmsHiqdCE4XvNzlZdXr+XmdU4OTT6WPjb4neHB8MUt/BUu0+IIQtzr7Kc+TckZS0z/0xU/P/ANNGYfwCvPqnv7+51S+ub28nkury5kaaaeVtzyOxJZmPckkk/WoK+ignGNnuczdwoooqxBRRXUfDD4e6n8WPiJ4d8HaMm7UtavY7OI4yE3H5nPsq5Y+wNTKSinKWyGlfQ98/Yp/YV8QftYavNqd3cyeH/AWny+Vd6sEzJcSdTDbg8FsEZY8LkdTxX65/Cn9iv4MfByxhh0LwJpdxdxqA2patCt7dSH+8XkBwf90Ae1JrPiHwP+xJ8DvC2kRQeXplvcWmhadaRELLeXMzhSxPqSXkdvQN7V7hX5xjswr4mXMm1DottvzPRhTjFeZSttF0+zjEdvYW0EYGAscKqB+AFc144+DPgT4ladLY+KPCGja5bSqVYXllG7D/AHWxuU+4INdlRXkKcou6bTNbI/D/AP4KLfsW2H7L/irSdd8JtM3gjxA7xw207l3sLlRuMO88shXlSeflYHOMn2P/AIJAfs5X954p1L4x6rA8Gl2cMumaNvGPtEz8TSj1VVyme5Zv7tfeX7Uv7MGlftUeHPDXh7XdTn07RtM1dNTuktUBmuUWN08pXJ+TO/lsE4HHrXqnhLwnpHgTwzpvh7QNPh0vRtNgW3tbO3XakSKOAP6nqSSTX0FXNpVMEqDd5vRvy/zZgqSU+boc38cf+SXa3/ux/wDoxa+RK+uvjj/yS/W/92P/ANGLXyLX8o+I3/I0pf4F+bNZBRRRX5USB6V9beDv+RR0T/rxg/8ARa18knpX1t4O/wCRR0T/AK8YP/Ra1+seH/8AHxP+GP5sqJ+HX7fox+2P8U/+wov/AKIjr5+r6F/4KCJs/bK+KI9dRjP528VfPVf3Dhf93p+i/JHmz+JhRRRXUQfvl/wTj/5Mu+Gn/Xrcf+lU1fmL/wAFLf2jH+OX7QN7pGnXRl8K+ES+mWSo2UlnB/0ib3y42A+kY9a+0vhV8Y2+BH/BJ/R/FdvJ5epx6VcWmnnv9qmu5Y4z/wABLbv+A1+O7yPK7PIxeRiWZmOSxPUk18pleGUsTWxEujaX36nXVlaKiNooor6s5AooooAK/Qj/AII6/CBfE3xc8SfEG8g32vhqzFnZuw4+1XGQSPdYlYf9tBX571+7P/BMv4Uj4YfsneG7ieHytS8SPJrlySMNtlwIQf8AtkkZ/E14Wc1/Y4VxW8tP8zejG8rnx7/wVo+NUtz+0P4G8I285+w+Eo4NUuIweDdSyBgT7iNEx/vmv1osbtL+yt7mM5jmjWRSO4IyP51/PP8AtoeMW8fftUfE/VvM8yM61PaRNnP7uA+SuPwjFfuR+yj45T4kfs2/DjxAr73udEtkmOc/vY0EUmffejV89meG9jhMPbotfV2Z005c0pHq9FFFfNHQFFFFAHB/HH/kl+t/7sf/AKMWvkWvrr44/wDJL9b/AN2P/wBGLXyLX86eI3/I0pf4F/6UyJBRRRX5USB6V9beDv8AkUdE/wCvGD/0WtfJJ6V9beDv+RR0T/rxg/8ARa1+seH/APHxP+GP5sqJ+JP/AAUVg8j9s74lj+9dW7/nawmvm+vrD/gqLoj6N+2b4ukYYS/tbG7Q+oNuiH9UNfJ9f29gnzYam/7q/I82fxMKKKK7SD9LfiL/AMoafBf/AF+Qf+nCavzSr9Pfhxb/APC3/wDgj34l0mIede+GHuWCLyVNvdLdf+i3NfmFXjZboqseqnI3q9H5BRRRXsmAUUUUAdD8O/Btz8RPH3hvwtZgm61rUbfT029QZJFTP4Ak/hX9Jmh22n+GtFh0TTgqQaPZxQJAv8EaptQfktfiT/wS3+H48cfteeH7uWPzLbw9aXOrvxwGVPKj/wDH5VP4V+tnwt8Yp4n+Ovxs0QvvXRrjSrfbnoJLIOf1LV8Rns3UqqC2irv5s7qCtG/c/ny8W6lJrPivW9QmOZbu+nuHJ9XkZj/Ov1r/AOCO3xej8SfBzxD8P7mcG/8ADd8bq2jZuTa3GW4Hosqyf99ivyi+Jfh+Xwn8R/FWiTIY5dO1a7tGU9QUmZf6V6h+xd+0G/7Nvx+0HxRPI40G4J0/WI153WkhAZsdyjBXH+5jvX0GYYb61hHGO6Sa+X/AOenLlnqf0JUV4T8f/wBoTWfgNpOn+Ol8ON40+GM0SHUbvRXBvdNVsFLkKTtmgYEZwVKnByQeNz4M/tWfCz4+Wsb+DfF9hfXrAFtLnfyL2M+hhfDH6gEe9fnToVOT2lvd7/59vmejdXsetUUUVgM4P44/8kv1v/dj/wDRi18i19V/tCaiLH4b3MWcNdTxQgevzbj+i18qV/OPiJOMs2hFbqCv822RLcKKKK/LSQPSvrbwd/yKOif9eMH/AKLWvkk8A19jeEdHlTwnoqngiygBH/bNa/W/D2EpV8TZfZj+bKifl5/wWe8ENp3xX8CeK0jIh1TSZbCR8cGSCXcP/HZh+VfnZX7Wf8FbPhk3jX9mJfENvCZLvwrqcV8SByIJP3Mv4ZdCf92vxTr+zcmq+0wcV/Ldf195w1laYUUUV7ZgfpP/AMEf/G1jrtt8UPhJq7K9prNmNQhgY/fUqYLhQPdXiP4GvgP4rfD2/wDhP8SvE3g7UkKXmiX81kxYffVWOxx7Mu1h7Guh/Zs+M93+z98bfCvjm13vDp10BeQIeZrVxsmT6lCSPcCvuP8A4Kpfs/2vjDSNC/aD8EBNS0bULSCLWJbUblaJlH2a747EERse3ye9eEn9Ux7Uvhq7f4l/mdHx09N0fmhRRRXunOFFFFAH6d/8EVfBwe++J/it05jjs9LifHqXlcfpHXqH7HvxNTUP+Cgf7S+gSTg/2hcLPApP3jZyeQcfhIPyq5/wR10Aad+zPreplcPqXiK4OfVY4oUH67q+Gvgf8ak+Gv8AwUTn8WXU4i03UPFmoWF7Ix+UQXM8ke4+ylkb/gNfF1KbxVfF26LT5f8ADHcnyRgRf8FN/hZJ8NP2s/El0kJj07xNHHrds2MAs42zAe/mo5/4EK+Uq/ab/gq7+z7J8U/gZD400q2M2u+DHe6cIuXksXwJx77cJJ9Fb1r8Wa93K8QsRhYvqtH8v+Ac9WPLI/Ub/gmN+2jYarotv8DviJcwyKUa30C7vsNHcRMCDYybuCcE7M9QdvZQeS/bX/4Jk6x4E1S88e/BmzuL/Qtxubnw7aEm7089S1tjl4++0fMvbI6fnTFK8EqSRu0ciMGV0OGUjkEEdCK/Tn9iz/gqfHp9nYeCvjTdSFIwsNn4uwXIXoFuwOT/ANdR/wACHVq4MThq+DqvE4NXT+KP9f1+RpCamuWZ8ifDr9u748/CXbZ6b4+1K5trc+X9g1xVvUTHG396Cy46YBFe9eG/+Cxfxgh8m1vPCnhbW7mRhGhSC4hd2JwBhZCMk+gr9Bvil+x78DP2orSLxFqOg2N7cXyCWLxF4fuBDLOp6MZIztk+rBq8t8D/APBLj4MfB7xhp/jiTU/EGpLoU41CK11O5ha3DxncpcLEC2CAcZ5IFedUzDK505VK9KzSbenbzVjRQqJ6PQ7z42eKtW1TQfB+n65DBaa4bGO+1O1tSfKhuHQAouSThTvAzXklbXjLxLN4v8Tahq02QbiQlEP8CDhV/AAVi1/CvEOYrNs0r4uPwt2X+FaL8NfmasKKKK+dAs6bZNqWo2logy9xMkQA9WYD+tfdFtAttbxQpwsaBB9AMV8l/A/QzrnxH03K7orTddP7bR8v/jxFfXNf0D4cYR08FWxTXxySXpFf5suJzfxI8D2PxM+H/iLwnqahrHWrCaxlyM7RIhXd9QSCPcV/Nv408I6j4A8X634a1aIwanpF5LY3KMMYeNyp/A4yPY1/TZX5C/8ABXf9nZ/CPxG074raTakaR4jC2epmNflivkXCOfTzI1H4xn1r+h8ixKp1XQltLb1X+aMK8bq/Y/POiiivuzgCv0S/4Jufti6NYaVL8CfilJBceEtWD22kXWokGCIy5D2cpPAjck7SeAxI6EY/O2iuPFYaGLpunP5Ps+5cJODuj69/bo/YK1v9mjX7rxH4ct7jV/hpdylobpQXk0wseIZ/9nssnQ8A4PX5Cr9CP2Ov+CmB8J6NB8OfjXE3iPwdJF9jg1qaL7RNbREbfKuUOfOixxnlgOoYdO3/AGgv+CX/AIc+KGjH4gfs7a3p9zY3ym5XQftQezmzz/os2TsP/TN+B0yvSvNpY2eGkqGO0fSXR/5M1cFP3oH5gUV0Pjr4feJvhj4hn0LxZoV94f1aE4e1v4TGxHqueGX/AGlJB9a56vdTUldHPsfuJ/wSjhWH9jfQnUcyanfu3188j+QFfit42nabxt4hmyQ7alcvuB5BMrHNfs//AMEl9RS+/Y/0+FSC1prN/Aw9CXD/AMnFfjD46t2tPHHiOBxh4tTuUIPqJWFfNZZ/vmJv3/VnVV+CJ+7f7DPx5s/2mP2btJutSeK81vT4f7G122lw2+VE272B6iVCG9yWHavya/bs/ZTvP2X/AIwXNvZ28jeCtad7vRLrGVRM5e3Y/wB6MnHuu0+tRfsL/tU3H7LXxhg1C8eWXwdrAWz1u1TnEefknUd2jJJ91LDvX7TfGb4P+Cv2rvg/JoWrPFqOi6pAl3p2q2ZDPA5XMVxC3rg/QgkHg1wOUsnxjdv3c/6+9fkXpWh5o/nMor2f45fslfEX4FfFFfBOo6Feavc3khGkXmmW7zR6nHnhogoJ3dNydVPXjBP0/wDs9/8ABLe8+y23iz466mPCWgriRPDtvKDfXPfbIwyIwf7q5f8A3a+ixOZYTCUPrFaolC1736HMqcm7WOC/4Jy6T8e/EXj9bf4ZeI7zw74NtZlfWr29Tz9LjXqV8p/leUjoFwe5IHNfpN8bviwPEjf2BpU/m6dCw+03K8C4cdh/sg/mfpXK6v420zRvC9t4M8BaPB4T8G2a+XHaWiCNpR3LY9epyST3Jriq/kPjzj2GcSlg8sVqb0lJby8l5d312Wm/bFcqtcKKKK/CygoorR8PaFc+Jtbs9LtF3T3MgQH+6O7H2AyfwrWlSnWqRpU1eUmkl5vQD3v9mjwubPRL/XJUw94/kwk/8806n8W/9Br2qqGhaPb+H9Hs9NtV229rEsS++B1+p61fr+wcmy6OVZfRwa3itfNvV/izRaBXD/Gz4RaH8dvhhr3gjxBFv0/VIDGJQAXt5RzHKn+0jAMPpjvXcUV7kZOElKLs0DVz+bD4z/CDxD8CPiTrPgrxPbGDU9OlKiQAiO5iP+rmjPdHHI/EHkGuIr99P21f2M9D/aw8EKEaLSvG+lxsdJ1grxzyYJscmJj+Knkdwfwx+I/w28SfCTxlqPhbxZpU2j63YPslt5h1HZ0boyMOQw4Ir9Ky7HwxtPXSa3X6ryPOqU3B+RzNFFFeuYhXqfwK/aa+I37OWs/bvBHiGaxgkYNcaZP+9srn/fiPGf8AaGG9DXllFZ1KcKsXCauhptao/VzwV/wUR+Bn7UHh+Dwp8ffBtlot042C8uYjc2G4/wASSgebbn37f3qw/if/AMElfC/j3Sj4l+Bfj21nsLgGSGw1G4F3av3xHdR5I+jBvc1+X9dp8MvjP45+DWqjUfBPinU/DlxnLrZTkRS+zxnKOP8AeBrxnl1TDvmwVTl8nrH/AIBv7RS0mj9gf+CZPwj+IPwE8FeOvA/j7QJtHlg1dL+yuBIstvcpJEEcxyKSDgxDI4I3DIr8of2sPCcngf8AaX+JujyIYxDr93IgIx+7kkMiH8VcV9h/Br/gsj4r0MQWXxL8K2viS3GFbVNGYWt1j1aI5jY/QpX0Pp3j79lX9qLUrj4l23gm38VeLbNoYr2DU7J4pkYqREZ0Y+VJxGQG+fpXgVsdLI5VsfmMeWna7a2X/D/qatRqRUYvY/Jr4XfAj4g/GrUFtPBPhHVPELZ2tPbQEQR/78rYRfxNfsR+w58MfiN+yr8MbnRPi14u0Y6LxLpWjRStPcaeScugl4DIeuxQwBzg84rS1L436wLBNN8P2dl4W0qMbYrbTYVXYvoDgAf8BArz+8vbjULhp7qeS5nblpJnLMfxNfi3EPi1h68HQy+hzectF/n+RUIKGp7n4z/aQid/L8O6eryJkJf3qcrnglE6/mfwrxfXPEGpeJb5rvVLyW9uD/FK2Qo9AOgHsKzqK/A814gzHOZf7XUfL/KtIr5f53NG7hRRRXzoBRRRQAdK+k/2ffhy2h6cfEOoRbb68Tbbo45iiPf2Lfyx61xHwT+Eb+J7uLW9WhK6RC26GJx/x8sP/ZB+vT1r6ZACgADAHAAr9w4F4alGSzbFxt/In/6V/wDI/f2KS6i0UUV+4FhRRRQAV4l+1B+yT4I/ao8KDT/Edt9i1q1Rv7O161QfabRj2z/GhPVDwe2DzXttFaU6k6M1Om7NCaTVmfzx/tK/skeP/wBl3xEbPxRp5udGmkK2Ov2SlrO6HYbv4Hx1RsH0yOa8Vr+nHxT4U0bxvoN5oniDS7TWdIvEMdxZXsQlikU9ip/n2r80P2oP+CRJL3niD4LXoAOZH8K6nNgDvi3nP6LJ/wB9dq+3wWd06toYj3Zd+j/y/I4p0GtYn5e0Vu+NPAviL4ceILjQ/FOi32gavbnElnfwtE49xnqPcZB9awq+nTTV0cuwUUUUwCvtX/gnX/yCPiN/1203+VzXxVX2r/wTr/5A/wARv+u2m/yua/OPEX/klcb/AIV/6VE1pfEj67ooor+AzuCiiigAoorb8L+DdY8ZXgttJsnuCD88vSOP3Zug/nW1GjVxFRUqMXKT2SV2BiV7N8KfgVPrTw6t4iia308YeKybh5vQt6L7dTXoHw6+BWl+EWivtSKapqq8gsv7qI/7Knqfc/pXqFft3DfAns5RxebLVaqH/wAl/wDIr5voWl3I4II7aFIokWKJFCqiDAUDoAKkoor9rSSVkUFFFFMAooooAKKKKACiiigDh/iv8EvA3xv0FtI8b+GrHxBaYIja5j/ewk945Bh0PupFfnT8e/8AgjldW7XGp/CPxItzHyw0HX22uP8AZjuAMH2DqPdq/U6iu/DY7EYT+FLTtuiJQjPc/mx+KPwR8efBbVTp/jbwrqXh2bOEkuoT5Mvukoyjj6E1w9f07a74e0vxRpk2m6zptpq2nzDbLa3sCzROPdWBBr4/+Mv/AASk+DfxJM954chvPh9qsmSG0hvMtC3vbvkAeyFa+pw+fU5aV48r7rVf5/mcsqD+yz8Sa+1f+Cdf/II+I3/XXTf5XNR/F7/glD8Zvh4Z7nw5FY+P9MTJDaXJ5N1j3gkIyfZWatv9hTwdr3gdfiVpniLRdQ0LUI5tODWuo2zwSDi57MBXzXH+Jo4jhTGulNP3V/6VEzhFxnqj6koq7pWi6hrk4g06ynvZT/DBGW/PHSvTPDX7OXiHVdkmpzQ6RAeSrHzJfyHA/E1/EeByjH5lLlwlGU/NLT73Zfidlrnk1b/hnwHr3jCULpenSzx5wZ2GyJfqx4/KvpPwv8CfC3hzZJLbNqt0vPm3p3Ln2Tp/OvQYoY4I1jiRY41GAqDAH0Ffp+WeHNadp5jVUV/LHV/e9F8kylHueLeDv2bLKyMdx4hujfyjn7LbkrEPYt1b9K9i03TLTR7RLWxtorS3QYWKFQqj8BVqiv17LMlwGUQ5cHSUX1e8n6t6/kvIq1gooor3BhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAVma14a0vxEsK6nYw3ywtvQTLuAPPOO/U0UVlVpwrQcKkU0+jV19zAuWljbWEIitbeK3iHRIkCj8hU9FFXGMYLlirIAoooqgCiiigAooooAKKKKACiiigD/9k=';
+const LOGO_SRC = 'data:image/jpeg;base64,' + LOGO_B64;
+document.getElementById('logo-img').src = LOGO_SRC;
+document.getElementById('modal-logo').src = LOGO_SRC;
+
+const STEPS = [
+  {id:'s0',title:'Datos del docente',icon:'👤'},
+  {id:'s1',title:'I. Identificación',icon:'🏫'},
+  {id:'s2',title:'II. Descripción / Fundamentación',icon:'📝'},
+  {id:'s3',title:'III. Nodo Problematizador',icon:'🔍'},
+  {id:'s4',title:'IV. Competencias',icon:'🎯'},
+  {id:'s5',title:'V. Saberes Esenciales',icon:'📚'},
+  {id:'s6',title:'VI. Estrategias',icon:'🧠'},
+  {id:'s7',title:'VII. Planificación Didáctica',icon:'📅'},
+  {id:'s8',title:'VIII. Sistema de Evaluación',icon:'✅'},
+  {id:'s9',title:'IX. Recursos',icon:'🖥'},
+  {id:'s10',title:'X. Bibliografía',icon:'📖'}
+];
+
+let state = {
+  step:0,
+  docente:'',correo:'',
+  s1:{facultad:'',carrera:'',asignatura:'',codigo:'',nivel:'',ht:'',hp:'',total:'',prerrequisitos:'',modalidad:''},
+  s2:{descripcion:''},
+  s3:{contexto:'',pregunta:'',proposito:''},
+  s4:{general:'',e1:'',e2:'',e3:'',e4:''},
+  s5blocks:[
+    {titulo:'',saber:'',hacer:'',ser:'',convivir:''},
+    {titulo:'',saber:'',hacer:'',ser:'',convivir:''},
+    {titulo:'',saber:'',hacer:'',ser:'',convivir:''},
+    {titulo:'',saber:'',hacer:'',ser:'',convivir:''}
+  ],
+  s6:{est1:'',prop1:'',part1:'',est2:'',prop2:'',part2:'',est3:'',prop3:'',part3:''},
+  s7units:[
+    {titulo:'',resultado:'',contenidos:'',actividades:''},
+    {titulo:'',resultado:'',contenidos:'',actividades:''},
+    {titulo:'',resultado:'',contenidos:'',actividades:''},
+    {titulo:'',resultado:'',contenidos:'',actividades:''}
+  ],
+  s8:{
+    ev_conocimiento:'',ev_hacer:'',ev_ser:'',ev_producto:'',
+    diagnostica:'',formativa:'',promocion:'',
+    autoevaluacion:'',coevaluacion:'',heteroevaluacion:''
+  },
+  s9:{bibliografico:'',digitales:'',equipos:'',otros:''},
+  s10:{basica:'',complementaria:''}
+};
+
+try{
+  const d=localStorage.getItem('silabo_unandes_v2');
+  if(d){
+    const saved=JSON.parse(d);
+    state=saved;
+    // Migrate old s5 object format to array
+    if(state.s5 && !state.s5blocks){
+      state.s5blocks=[
+        state.s5.b1||{titulo:'',saber:'',hacer:'',ser:'',convivir:''},
+        state.s5.b2||{titulo:'',saber:'',hacer:'',ser:'',convivir:''},
+        state.s5.b3||{titulo:'',saber:'',hacer:'',ser:'',convivir:''},
+        state.s5.b4||{titulo:'',saber:'',hacer:'',ser:'',convivir:''}
+      ];
+      delete state.s5;
+    }
+    // Migrate old s7 object format to array
+    if(state.s7 && !state.s7units){
+      state.s7units=[
+        state.s7.u1||{titulo:'',resultado:'',contenidos:'',actividades:''},
+        state.s7.u2||{titulo:'',resultado:'',contenidos:'',actividades:''},
+        state.s7.u3||{titulo:'',resultado:'',contenidos:'',actividades:''},
+        state.s7.u4||{titulo:'',resultado:'',contenidos:'',actividades:''}
+      ];
+      delete state.s7;
+    }
+    // Ensure arrays exist even if missing
+    if(!Array.isArray(state.s5blocks)) state.s5blocks=[{titulo:'',saber:'',hacer:'',ser:'',convivir:''},{titulo:'',saber:'',hacer:'',ser:'',convivir:''},{titulo:'',saber:'',hacer:'',ser:'',convivir:''},{titulo:'',saber:'',hacer:'',ser:'',convivir:''}];
+    if(!Array.isArray(state.s7units)) state.s7units=[{titulo:'',resultado:'',contenidos:'',actividades:''},{titulo:'',resultado:'',contenidos:'',actividades:''},{titulo:'',resultado:'',contenidos:'',actividades:''},{titulo:'',resultado:'',contenidos:'',actividades:''}];
+  }
+}catch(e){
+  // If any error loading, reset to defaults
+  state.s5blocks=[{titulo:'',saber:'',hacer:'',ser:'',convivir:''},{titulo:'',saber:'',hacer:'',ser:'',convivir:''},{titulo:'',saber:'',hacer:'',ser:'',convivir:''},{titulo:'',saber:'',hacer:'',ser:'',convivir:''}];
+  state.s7units=[{titulo:'',resultado:'',contenidos:'',actividades:''},{titulo:'',resultado:'',contenidos:'',actividades:''},{titulo:'',resultado:'',contenidos:'',actividades:''},{titulo:'',resultado:'',contenidos:'',actividades:''}];
+}
+function save(){try{localStorage.setItem('silabo_unandes_v2',JSON.stringify(state));}catch(e){}}
+
+function pct(){return Math.round(((state.step+1)/STEPS.length)*100);}
+
+function renderNav(){
+  document.getElementById('steps-nav').innerHTML=STEPS.map((s,i)=>
+    `<button class="step-btn ${i===state.step?'active':i<state.step?'done':''}" onclick="goStep(${i})">${i+1}. ${s.title.split(' ')[0]}</button>`
+  ).join('');
+}
+function goStep(i){if(i<=state.step){state.step=i;render();window.scrollTo(0,0);}}
+function updateProgress(){
+  document.getElementById('pbar').style.width=pct()+'%';
+  document.getElementById('pct-label').textContent=pct()+'%';
+  document.getElementById('step-label-top').textContent=`${STEPS[state.step].icon} ${STEPS[state.step].title} · Paso ${state.step+1} de ${STEPS.length}`;
+}
+
+function getv(path){try{return eval('state.'+path)||'';}catch(e){return '';}}
+function inp(path,ph,big=false,type='text'){
+  const val=getv(path).replace(/"/g,'&quot;');
+  const change=`oninput="let p='${path}';eval('state.'+p+'=this.value');save()"`;
+  if(big) return `<textarea placeholder="${ph}" ${change}>${getv(path)}</textarea>`;
+  return `<input type="${type}" value="${val}" placeholder="${ph}" ${change}>`;
+}
+
+function stepHTML(){
+  const s=state.step;
+
+  if(s===0) return `<div class="section-card">
+    <div class="section-header">
+      <div class="section-num">👤</div>
+      <div><div class="section-title">Datos del Docente</div><div class="section-subtitle">Esta información aparecerá en el encabezado del sílabo</div></div>
+    </div>
+    <div class="grid2">
+      <div class="field-group"><label class="field-label">Nombre completo del/la Docente <span class="req">*</span></label>${inp('docente','Nombres y apellidos completos')}</div>
+      <div class="field-group"><label class="field-label">Correo institucional <span class="req">*</span></label>${inp('correo','docente@unandes.edu.bo','false','email')}</div>
+    </div>
+    <div class="instructivo">
+      <strong>Bienvenido/a al Sistema de Generación de Sílabo Institucional – UNANDES</strong><br>
+      Complete cada sección siguiendo los instructivos. El sistema guardará su progreso automáticamente. Al finalizar podrá descargar el documento en formato Word listo para presentar.
+    </div>
+  </div>`;
+
+  if(s===1) return `<div class="section-card">
+    <div class="section-header">
+      <div class="section-num">I</div>
+      <div><div class="section-title">I. Identificación de la Asignatura / Módulo</div><div class="section-subtitle">Complete con los datos oficiales según la malla curricular aprobada</div></div>
+    </div>
+    <div class="instructivo">
+      <strong>Instructivo:</strong> Ingrese los datos exactos tal como aparecen en el sistema académico institucional. El código y nombre de la asignatura deben coincidir con la malla curricular aprobada.
+    </div>
+    <div class="grid2">
+      <div class="field-group">
+        <label class="field-label">Nivel Académico <span class="req">*</span></label>
+        <p class="field-hint">Seleccione el nivel de formación.</p>
+        <select oninput="state.s1.nivel_acad=this.value;updateCarreras();save()">
+          <option value="">Seleccione el nivel...</option>
+          <option ${getv('s1.nivel_acad')==='Licenciatura'?'selected':''}>Licenciatura</option>
+          <option ${getv('s1.nivel_acad')==='Técnico Superior'?'selected':''}>Técnico Superior</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Facultad <span class="req">*</span></label>
+        <p class="field-hint">Seleccione la facultad correspondiente.</p>
+        <select id="sel-facultad" oninput="state.s1.facultad=this.value;updateCarreras();save()">
+          <option value="">Seleccione la facultad...</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Carrera <span class="req">*</span></label>
+      <p class="field-hint">Seleccione la carrera según la facultad elegida.</p>
+      <select id="sel-carrera" oninput="state.s1.carrera=this.value;save()">
+        <option value="">Primero seleccione nivel y facultad...</option>
+      </select>
+    </div>
+    <div class="grid2">
+      <div class="field-group"><label class="field-label">Asignatura / Módulo <span class="req">*</span></label><p class="field-hint">Nombre oficial según la malla curricular aprobada.</p>${inp('s1.asignatura','Nombre oficial de la asignatura')}</div>
+      <div class="field-group"><label class="field-label">Código</label><p class="field-hint">Código institucional según el sistema académico.</p>${inp('s1.codigo','Ej: ADM-301')}</div>
+    </div>
+    <div class="grid2">
+      <div class="field-group"><label class="field-label">Nivel o semestre</label><p class="field-hint">Indicar el nivel académico (por ejemplo: 3er semestre, Módulo II).</p>${inp('s1.nivel','Ej: 3er semestre')}</div>
+      <div class="field-group"><label class="field-label">Modalidad</label><p class="field-hint">Presencial / Virtual / Semipresencial.</p>
+        <select oninput="state.s1.modalidad=this.value;save()">
+          <option value="">Seleccione la modalidad...</option>
+          ${['Presencial','Virtual','Semipresencial'].map(m=>`<option ${getv('s1.modalidad')===m?'selected':''}>${m}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="field-group"><label class="field-label">Carga Horaria</label>
+      <div class="grid3">
+        <div><p class="field-hint" style="margin-bottom:4px">Horas Teóricas (HT)</p>${inp('s1.ht','Ej: 2')}</div>
+        <div><p class="field-hint" style="margin-bottom:4px">Horas Prácticas (HP)</p>${inp('s1.hp','Ej: 2')}</div>
+        <div><p class="field-hint" style="margin-bottom:4px">Total de horas</p>${inp('s1.total','Ej: 4')}</div>
+      </div>
+    </div>
+    <div class="field-group"><label class="field-label">Prerrequisitos</label><p class="field-hint">Indicar las asignaturas previas necesarias. Si no existen, colocar "No aplica".</p>${inp('s1.prerrequisitos','Ej: Fundamentos de Administración, o No aplica')}</div>
+  </div>`;
+
+  if(s===2) return `<div class="section-card green-top">
+    <div class="section-header">
+      <div class="section-num green">II</div>
+      <div><div class="section-title">II. Descripción / Fundamentación de la Asignatura / Módulo</div><div class="section-subtitle">Redacte un texto de 5 a 10 líneas justificando la asignatura</div></div>
+    </div>
+    <div class="instructivo">
+      <strong>Instructivo:</strong> Redacte un texto de <strong>5 a 10 líneas</strong> que describa el propósito formativo, el enfoque y la relevancia de la asignatura en la carrera. Debe responder a las siguientes preguntas:
+      <ul style="margin-top:8px;padding-left:18px;font-size:13px">
+        <li>¿Qué aporta la asignatura al perfil profesional del egresado?</li>
+        <li>¿Qué temas o saberes fundamentales aborda?</li>
+        <li>¿Qué competencias o habilidades se desarrollan?</li>
+      </ul>
+      <div class="ejemplo"><strong>Ejemplo de estructura:</strong><br>"La asignatura de [nombre] busca desarrollar en el estudiante la capacidad de [verbo de acción] mediante el estudio y aplicación de [conceptos o herramientas clave], fortaleciendo [competencia o valor] dentro del ámbito de [contexto profesional o disciplinar]."</div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Descripción / Fundamentación <span class="req">*</span></label>
+      <textarea style="min-height:140px" placeholder='Ej: "La asignatura de Gestión Financiera busca desarrollar en el estudiante la capacidad de analizar e interpretar estados financieros mediante el estudio de herramientas contables y de análisis económico, fortaleciendo la toma de decisiones éticas y responsables dentro del ámbito empresarial..."' oninput="state.s2.descripcion=this.value;save()">${getv('s2.descripcion')}</textarea>
+    </div>
+  </div>`;
+
+  if(s===3) return `<div class="section-card">
+    <div class="section-header">
+      <div class="section-num">III</div>
+      <div><div class="section-title">III. Nodo Problematizador</div><div class="section-subtitle">Situación real o contexto social que da origen al aprendizaje</div></div>
+    </div>
+    <div class="instructivo">
+      <strong>Instructivo:</strong> El <strong>Nodo Problematizador</strong> representa la situación real o contexto social que da origen al aprendizaje. Debe formularse como <strong>pregunta guía o escenario crítico</strong>, vinculando la teoría con la práctica. Su redacción debe permitir reflexionar y generar soluciones, integrando las dimensiones <strong>Saber, Hacer, Ser y Convivir</strong>.
+      <br><br><strong>Estructura recomendada:</strong>
+      <ul style="margin-top:6px;padding-left:18px;font-size:13px">
+        <li><strong>Contexto:</strong> Breve descripción de la realidad o problemática que se abordará.</li>
+        <li><strong>Pregunta central:</strong> Interrogante desafiante (Ej: "¿Cómo puede la gestión pública garantizar la transparencia en...?")</li>
+        <li><strong>Propósito:</strong> El aprendizaje que se busca mediante la resolución del problema.</li>
+      </ul>
+      <div class="ejemplo"><strong>Ejemplo:</strong> "En el contexto de [área o sector], los estudiantes deben analizar y proponer soluciones a [problema real] considerando los principios de [ética, sostenibilidad, innovación]."</div>
+    </div>
+    <div class="field-group"><label class="field-label">Contexto <span class="req">*</span></label><p class="field-hint">Breve descripción de la realidad o problemática que se abordará.</p><textarea placeholder="Ej: En el contexto de la transformación digital del sector empresarial boliviano, las organizaciones enfrentan el desafío de adaptarse a nuevas herramientas de gestión financiera..." oninput="state.s3.contexto=this.value;save()">${getv('s3.contexto')}</textarea></div>
+    <div class="field-group"><label class="field-label">Pregunta Central Problematizadora <span class="req">*</span></label><p class="field-hint">Plantee una interrogante desafiante que guíe todo el proceso de aprendizaje.</p>${inp('s3.pregunta','Ej: ¿Cómo puede el profesional de [carrera] garantizar... mediante el uso de...?')}</div>
+    <div class="field-group"><label class="field-label">Propósito</label><p class="field-hint">Señalar el aprendizaje que se busca mediante la resolución del problema.</p><textarea placeholder="Ej: Que el estudiante desarrolle la capacidad de analizar y proponer soluciones a problemas reales del área, aplicando herramientas teóricas y prácticas con criterio ético..." oninput="state.s3.proposito=this.value;save()">${getv('s3.proposito')}</textarea></div>
+  </div>`;
+
+  if(s===4) return `<div class="section-card green-top">
+    <div class="section-header">
+      <div class="section-num green">IV</div>
+      <div><div class="section-title">IV. Competencias de la Asignatura</div><div class="section-subtitle">Defina la competencia general de la carrera y las específicas de la asignatura</div></div>
+    </div>
+    <div class="instructivo">
+      <strong>A. Competencia General de la Carrera:</strong> Describa la competencia amplia que define el perfil de egreso de la carrera. Debe redactarse como una capacidad observable que integra saberes teóricos, prácticos y actitudinales.<br>
+      <div style="background:#e8f4fe;border:1px solid #90caf9;border-radius:6px;padding:10px 14px;margin-top:8px;font-size:12px;color:#1a3a6b">
+      <strong>📐 Fórmula:</strong> <code style="background:#fff;padding:2px 6px;border-radius:4px;font-size:12px">Verbo (infinitivo) + Objeto + Finalidad + Estándar de calidad</code><br>
+      <span style="font-style:italic;margin-top:6px;display:block"><strong>Ejemplo:</strong> "Gestionar [verbo] organizaciones y proyectos empresariales [objeto] para potenciar la competitividad y sostenibilidad [finalidad], con ética y responsabilidad social [estándar de calidad]."</span>
+    </div>
+    </div>
+    <div class="field-group"><label class="field-label">A. Competencia General de la Carrera <span class="req">*</span></label><textarea style="min-height:100px" placeholder="Describa la competencia amplia que define el perfil de egreso de la carrera..." oninput="state.s4.general=this.value;save()">${getv('s4.general')}</textarea></div>
+    <hr class="divider">
+    <div class="instructivo-green">
+      <strong>B. Competencias Específicas de la Asignatura:</strong> Cada competencia debe seguir la fórmula:<br>
+      <div style="background:#e8f4fe;border:1px solid #90caf9;border-radius:6px;padding:8px 14px;margin-top:6px;font-size:12px;color:#1a3a6b">
+        <strong>📐 Fórmula:</strong> <code style="background:#fff;padding:2px 6px;border-radius:4px">Verbo (infinitivo) + Objeto + Finalidad + Estándar de calidad</code><br>
+        <span style="font-style:italic;margin-top:4px;display:block"><strong>Ejemplo:</strong> "Analizar [verbo] los estados financieros de empresas locales [objeto] para identificar oportunidades de mejora [finalidad], con precisión técnica y criterio ético [estándar de calidad]."</span>
+      </div>
+    </div>
+    ${[1,2,3,4].map(i=>`<div class="field-group"><label class="field-label">Competencia Específica ${i}</label><textarea style="min-height:65px" placeholder="Ej: Analizar / Aplicar / Elaborar / Evaluar... [objeto de conocimiento] mediante [estrategia o herramienta] para [finalidad]" oninput="state.s4.e${i}=this.value;save()">${getv('s4.e'+i)}</textarea></div>`).join('')}
+  </div>`;
+
+  if(s===5) return `<div class="section-card">
+    <div class="section-header">
+      <div class="section-num">V</div>
+      <div><div class="section-title">V. Saberes Esenciales</div><div class="section-subtitle">Desglose por bloques temáticos: Saber, Hacer, Ser y Convivir</div></div>
+    </div>
+    <div class="instructivo">
+      <strong>Instructivo:</strong> Desglose los saberes esenciales de cada bloque temático, organizándolos según las dimensiones del aprendizaje:<br>
+      <ul style="margin-top:6px;padding-left:18px;font-size:13px">
+        <li><strong>SABER (Conocer):</strong> Conocimientos teóricos — conceptos, leyes, teorías, principios.</li>
+        <li><strong>HACER (Aplicar):</strong> Habilidades prácticas o procedimentales — técnicas, uso de herramientas, resolución de problemas.</li>
+        <li><strong>SER:</strong> Actitudes y valores esperados — ética, responsabilidad, autonomía, liderazgo.</li>
+        <li><strong>CONVIVIR:</strong> Habilidades interpersonales — trabajo en equipo, colaboración, ciudadanía.</li>
+      </ul>
+    </div>
+    ${renderBlocks()}
+    <button class="add-btn" onclick="addBlock();save();render()">＋ Agregar bloque temático</button>
+  </div>`;
+
+  if(s===6) return `<div class="section-card green-top">
+    <div class="section-header">
+      <div class="section-num green">VI</div>
+      <div><div class="section-title">VI. Estrategias de Enseñanza y Aprendizaje</div><div class="section-subtitle">Explique las estrategias didácticas que fomentarán el aprendizaje activo</div></div>
+    </div>
+    <div class="instructivo">
+      <strong>Instructivo:</strong> Explique brevemente las estrategias didácticas principales que se utilizarán en el curso, indicando cómo se fomentará el aprendizaje activo y el desarrollo de competencias.
+      <div class="ejemplo"><strong>Ejemplos de estrategias:</strong> Estudio de casos, aprendizaje basado en problemas, trabajo colaborativo, práctica en laboratorio, aula invertida, proyectos integradores, debate académico, simulaciones.</div>
+    </div>
+    ${[1,2,3].map(i=>`<div class="block b${i}">
+      <div class="block-title">⚡ Estrategia ${i}</div>
+      <div class="grid3">
+        <div class="field-group"><label class="field-label">Estrategia / Actividad</label><p class="field-hint">Describa la metodología.</p>${inp('s6.est'+i,'Ej: Aprendizaje Basado en Problemas')}</div>
+        <div class="field-group"><label class="field-label">Propósito Formativo</label><p class="field-hint">¿A qué competencia apoya?</p>${inp('s6.prop'+i,'Ej: Desarrollar pensamiento crítico y...')}</div>
+        <div class="field-group"><label class="field-label">Participación Estudiantil</label><p class="field-hint">¿Cómo participa el estudiante?</p>${inp('s6.part'+i,'Ej: El estudiante analiza casos reales y...')}</div>
+      </div>
+    </div>`).join('')}
+  </div>`;
+
+  if(s===7) return `<div class="section-card">
+    <div class="section-header">
+      <div class="section-num">VII</div>
+      <div><div class="section-title">VII. Planificación Didáctica / Secuencia de Unidades</div><div class="section-subtitle">Presente la secuencia lógica de unidades (se recomiendan entre 3 y 5 unidades)</div></div>
+    </div>
+    <div class="instructivo">
+      <strong>Instructivo:</strong> La planificación didáctica detalla cómo se desarrollará el curso. Debe presentar una <strong>secuencia lógica de unidades</strong> con sus objetivos, contenidos, actividades y evidencias. Cada unidad debe estar alineada con las competencias. Se recomienda entre <strong>3 y 5 unidades</strong>.
+      <ul style="margin-top:8px;padding-left:18px;font-size:13px">
+        <li><strong>Resultado de Aprendizaje:</strong> Verbo conjugado que evidencie el logro esperado. Ej: "El estudiante analiza..."</li>
+        <li><strong>Contenidos principales:</strong> Temas, subtemas o conceptos que se desarrollarán.</li>
+        <li><strong>Actividades y estrategias:</strong> Clases expositivas, talleres, análisis de casos, prácticas, debates, trabajo en grupo.</li>
+      </ul>
+    </div>
+    ${renderUnits()}
+    <button class="add-btn" onclick="addUnit();save();render()">＋ Agregar unidad temática</button>
+  </div>`;
+
+  if(s===8) return `<div class="section-card green-top">
+    <div class="section-header">
+      <div class="section-num green">VIII</div>
+      <div><div class="section-title">VIII. Sistema de Evaluación por Competencias</div><div class="section-subtitle">Basado en evaluación auténtica e integral del aprendizaje – UNANDES</div></div>
+    </div>
+    <div class="instructivo">
+      El sistema de evaluación de la Universidad de Los Andes está basado en el enfoque de <strong>evaluación auténtica e integral del aprendizaje</strong>, orientado al desarrollo y demostración de competencias, sustentado en principios de <strong>validez, equidad, transparencia y mejora continua</strong>.
+    </div>
+    <div class="eval-box">
+      <div class="eval-box-title">¿Qué se evalúa? – Evidencias de aprendizaje por tipo</div>
+      <div class="grid2">
+        <div class="field-group"><label class="field-label">Evidencias de conocimiento (SABER)</label><p class="field-hint">Pruebas escritas u orales, cuestionarios, análisis de casos, ensayos.</p><textarea style="min-height:65px" placeholder="Describa las evidencias de conocimiento que utilizará..." oninput="state.s8.ev_conocimiento=this.value;save()">${getv('s8.ev_conocimiento')}</textarea></div>
+        <div class="field-group"><label class="field-label">Evidencias de hacer (HACER)</label><p class="field-hint">Mapas conceptuales, laboratorios, simulaciones, proyectos.</p><textarea style="min-height:65px" placeholder="Describa las evidencias de desempeño práctico..." oninput="state.s8.ev_hacer=this.value;save()">${getv('s8.ev_hacer')}</textarea></div>
+        <div class="field-group"><label class="field-label">Evidencias de ser y convivir (SER / CONVIVIR)</label><p class="field-hint">Rúbricas de participación, observación, autoevaluación, sociodramas.</p><textarea style="min-height:65px" placeholder="Describa las evidencias actitudinales y de convivencia..." oninput="state.s8.ev_ser=this.value;save()">${getv('s8.ev_ser')}</textarea></div>
+        <div class="field-group"><label class="field-label">Evidencias de producto</label><p class="field-hint">Informes técnicos, portafolios, investigaciones, presentaciones, prototipos.</p><textarea style="min-height:65px" placeholder="Describa los productos tangibles que evaluará..." oninput="state.s8.ev_producto=this.value;save()">${getv('s8.ev_producto')}</textarea></div>
+      </div>
+    </div>
+    <div class="eval-box">
+      <div class="eval-box-title">¿Cuándo se evalúa? – Momentos de evaluación</div>
+      <div class="grid3">
+        <div class="field-group"><label class="field-label">Evaluación Diagnóstica</label><p class="field-hint">Al inicio. Identifica conocimientos previos.</p><textarea style="min-height:65px" placeholder="Ej: Prueba diagnóstica inicial, cuestionario de saberes previos..." oninput="state.s8.diagnostica=this.value;save()">${getv('s8.diagnostica')}</textarea></div>
+        <div class="field-group"><label class="field-label">Evaluación Formativa</label><p class="field-hint">Durante el proceso. Retroalimenta el aprendizaje.</p><textarea style="min-height:65px" placeholder="Ej: Portafolio de evidencias, talleres, participación activa..." oninput="state.s8.formativa=this.value;save()">${getv('s8.formativa')}</textarea></div>
+        <div class="field-group"><label class="field-label">Evaluación de Promoción</label><p class="field-hint">Al cierre. Determina el nivel final de logro.</p><textarea style="min-height:65px" placeholder="Ej: Proyecto final integrador, examen de competencias..." oninput="state.s8.promocion=this.value;save()">${getv('s8.promocion')}</textarea></div>
+      </div>
+    </div>
+    <div class="eval-box">
+      <div class="eval-box-title">¿Quién evalúa? – Tipos de valoración (%)</div>
+      <div class="grid3">
+        <div class="field-group"><label class="field-label">Autoevaluación</label><p class="field-hint">Reflexión del estudiante sobre su propio aprendizaje.</p>${inp('s8.autoevaluacion','Ej: 10% – Rúbrica de autoevaluación')}</div>
+        <div class="field-group"><label class="field-label">Coevaluación</label><p class="field-hint">Evaluación colaborativa entre pares o equipos.</p>${inp('s8.coevaluacion','Ej: 20% – Evaluación entre pares')}</div>
+        <div class="field-group"><label class="field-label">Heteroevaluación</label><p class="field-hint">Evaluación del docente según criterios y evidencias.</p>${inp('s8.heteroevaluacion','Ej: 70% – Rúbrica analítica docente')}</div>
+      </div>
+    </div>
+  </div>`;
+
+  if(s===9) return `<div class="section-card">
+    <div class="section-header">
+      <div class="section-num">IX</div>
+      <div><div class="section-title">IX. Recursos Didácticos</div><div class="section-subtitle">Materiales, equipos y herramientas para el desarrollo del curso</div></div>
+    </div>
+    <div class="instructivo">
+      <strong>Instructivo:</strong> Mencione los materiales, equipos y herramientas que se utilizarán para desarrollar las actividades del curso.
+    </div>
+    <div class="grid2">
+      <div class="field-group"><label class="field-label">Material bibliográfico</label><p class="field-hint">Libros, manuales, guías didácticas, revistas académicas.</p><textarea style="min-height:75px" placeholder="Ej: Libros de texto, guías de estudio, artículos científicos, manuales de procedimientos..." oninput="state.s9.bibliografico=this.value;save()">${getv('s9.bibliografico')}</textarea></div>
+      <div class="field-group"><label class="field-label">Recursos digitales</label><p class="field-hint">Plataforma Moodle, videos, software especializado, simuladores.</p><textarea style="min-height:75px" placeholder="Ej: Plataforma Moodle, Google Workspace, videos tutoriales, simuladores en línea..." oninput="state.s9.digitales=this.value;save()">${getv('s9.digitales')}</textarea></div>
+      <div class="field-group"><label class="field-label">Equipos y materiales</label><p class="field-hint">Laboratorio, kits, materiales de práctica, instrumentos.</p><textarea style="min-height:75px" placeholder="Ej: Computadoras, proyector, laboratorio de informática, instrumentos de medición..." oninput="state.s9.equipos=this.value;save()">${getv('s9.equipos')}</textarea></div>
+      <div class="field-group"><label class="field-label">Otros recursos</label><p class="field-hint">Espacios físicos, recursos institucionales o comunitarios.</p><textarea style="min-height:75px" placeholder="Ej: Aula especializada, espacios de práctica comunitaria, recursos institucionales..." oninput="state.s9.otros=this.value;save()">${getv('s9.otros')}</textarea></div>
+    </div>
+  </div>`;
+
+  if(s===10) return `<div class="section-card green-top">
+    <div class="section-header">
+      <div class="section-num green">X</div>
+      <div><div class="section-title">X. Bibliografía y Referencias</div><div class="section-subtitle">Formato APA 7ª edición – fuentes básicas y complementarias</div></div>
+    </div>
+    <div class="instructivo">
+      <strong>Instructivo:</strong> Liste todas las fuentes utilizadas o recomendadas, diferenciando entre:
+      <ul style="margin-top:6px;padding-left:18px;font-size:13px">
+        <li><strong>Bibliografía básica:</strong> Textos principales o de lectura obligatoria.</li>
+        <li><strong>Bibliografía complementaria:</strong> Materiales de apoyo, artículos, sitios web académicos o normativas.</li>
+      </ul>
+      Utilice el <strong>formato APA (7ª edición)</strong>. Cada referencia debe incluir: <strong>autor, año, título (en cursiva), editorial y, si corresponde, URL o DOI.</strong>
+      <div class="ejemplo"><strong>Ejemplo APA 7ª ed.:</strong><br>
+        Hibbeler, R. C. (2019). <em>Mecánica de materiales</em> (10.ª ed.). Pearson Educación.<br>
+        Organización Mundial de la Salud. (2020). <em>Guía sobre bioseguridad en laboratorios</em>. https://www.who.int/biosafety
+      </div>
+    </div>
+    <div class="field-group"><label class="field-label">Bibliografía básica <span class="req">*</span></label><p class="field-hint">Mínimo 3 referencias obligatorias. Una por línea en formato APA 7.</p><textarea style="min-height:120px" placeholder="Apellido, A. A. (Año). Título del libro en cursiva. Editorial.&#10;Apellido, A. A. (Año). Título del libro en cursiva. Editorial.&#10;Apellido, A. A. (Año). Título del artículo. Nombre de la Revista, volumen(número), páginas." oninput="state.s10.basica=this.value;save()">${getv('s10.basica')}</textarea></div>
+    <div class="field-group"><label class="field-label">Bibliografía complementaria</label><p class="field-hint">Referencias adicionales de apoyo. Una por línea en formato APA 7.</p><textarea style="min-height:100px" placeholder="Apellido, A. A. (Año). Título. Editorial. https://doi.org/..." oninput="state.s10.complementaria=this.value;save()">${getv('s10.complementaria')}</textarea></div>
+    <div class="instructivo-green">✅ Al hacer clic en <strong>"Generar Sílabo"</strong> se generará su documento con el formato oficial de UNANDES.</div>
+    <div class="warning-box"><div class="wi">⚠️</div><div><strong>Advertencia importante:</strong> Una vez que entregue este sílabo a su Director/a de Carrera, el documento será sometido a un proceso de <strong>revisión y aprobación académica</strong>. Asegúrese de que toda la información sea correcta y esté debidamente fundamentada antes de su envío. Los cambios posteriores deberán ser solicitados formalmente.</div></div>
+  </div>`;
+}
+
+function validate(){
+  const s=state.step;
+  if(s===0) return state.docente.trim().length>2 && state.correo.includes('@');
+  if(s===1) return getv('s1.facultad').length>2 && getv('s1.asignatura').length>2 && getv('s1.carrera').length>2 && getv('s1.nivel_acad').length>2;
+  if(s===2) return getv('s2.descripcion').length>20;
+  if(s===3) return getv('s3.contexto').length>10 && getv('s3.pregunta').length>10;
+  if(s===4) return getv('s4.general').length>10;
+  if(s===5) return state.s5blocks[0].titulo.length>2;
+  if(s===10) return getv('s10.basica').length>10;
+  return true;
+}
+function next(){if(!validate()){alert('Por favor complete los campos obligatorios (*).');return;}if(state.step<STEPS.length-1){state.step++;save();render();window.scrollTo(0,0);}}
+function prev(){if(state.step>0){state.step--;save();render();window.scrollTo(0,0);}}
+
+function render(){
+  const isLast=state.step===STEPS.length-1;
+  document.getElementById('main-content').innerHTML=stepHTML()+`
+    <div class="nav-row">
+      ${state.step>0?`<button class="btn" onclick="prev()">← Anterior</button>`:`<span></span>`}
+      <span class="step-lbl">${STEPS[state.step].icon} ${STEPS[state.step].title}</span>
+      ${isLast?`<button class="btn btn-success" onclick="finalize()">Generar Sílabo ✓</button>`:`<button class="btn btn-primary" onclick="next()">Siguiente →</button>`}
+    </div>`;
+  updateProgress();renderNav();
+}
+function finalize(){if(!validate()){alert('Complete la bibliografía básica.');return;}save();document.getElementById('modal').classList.add('show');}
+
+function getDate(){return new Date().toLocaleDateString('es-BO',{year:'numeric',month:'long',day:'numeric'});}
+
+function buildDocHTML(forWord=false){
+  const d=state;
+  const logo=forWord?`<img src="${LOGO_SRC}" style="height:80px" alt="UNANDES">`:`<img src="${LOGO_SRC}" style="height:80px" alt="UNANDES">`;
+  return `
+  <table style="width:100%;border-collapse:collapse;margin-bottom:16pt;border:1px solid #1A2B6B">
+    <tr>
+      <td style="width:100px;padding:10pt;border-right:2px solid #1A2B6B;vertical-align:middle;text-align:center">${logo}</td>
+      <td style="padding:10pt;vertical-align:middle;text-align:center">
+        <div style="font-size:8pt;color:#5A6780;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2pt">Universidad de los Andes – UNANDES</div>
+        <div style="font-size:15pt;font-weight:bold;color:#1A2B6B;font-family:Georgia,serif">SÍLABO INSTITUCIONAL / PLAN DE ASIGNATURA</div>
+        <div style="font-size:8pt;color:#5A6780;margin-top:3pt">Versión V1.0 · Octubre 2025</div>
+      </td>
+      <td style="width:100px;border-left:2px solid #1A2B6B;padding:10pt;vertical-align:middle;text-align:center">
+        <div style="font-size:8pt;color:#5A6780">Código:</div>
+        <div style="font-size:9pt;font-weight:bold;color:#1A2B6B">${getv('s1.codigo')||'—'}</div>
+        <div style="font-size:8pt;color:#5A6780;margin-top:6pt">Fecha:</div>
+        <div style="font-size:9pt;color:#1A2B6B">${getDate()}</div>
+      </td>
+    </tr>
+  </table>
+
+  <h3 style="background:#1A2B6B;color:white;padding:6pt 10pt;font-size:10pt;margin:0 0 0 0">I. IDENTIFICACIÓN DE LA ASIGNATURA / MÓDULO</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:14pt;font-size:10pt">
+    <tr><td style="border:1px solid #ccc;padding:5pt;width:25%;background:#EEF2FF"><b>Nivel Académico:</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s1.nivel_acad')||'—'}</td><td style="border:1px solid #ccc;padding:5pt;width:25%;background:#EEF2FF"><b>Facultad:</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s1.facultad')||'—'}</td></tr><tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF"><b>Carrera:</b></td><td style="border:1px solid #ccc;padding:5pt" colspan='3'>${getv('s1.carrera')||'—'}</td></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF"><b>Asignatura / Módulo:</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s1.asignatura')||'—'}</td><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF"><b>Código:</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s1.codigo')||'—'}</td></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF"><b>Nivel / Semestre:</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s1.nivel')||'—'}</td><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF"><b>Modalidad:</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s1.modalidad')||'—'}</td></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF"><b>HT:</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s1.ht')||'—'}</td><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF"><b>HP:</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s1.hp')||'—'}</td></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF"><b>Total horas:</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s1.total')||'—'}</td><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF"><b>Prerrequisitos:</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s1.prerrequisitos')||'No aplica'}</td></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF"><b>Docente:</b></td><td style="border:1px solid #ccc;padding:5pt">${d.docente||'—'}</td><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF"><b>Correo:</b></td><td style="border:1px solid #ccc;padding:5pt">${d.correo||'—'}</td></tr>
+  </table>
+
+  <h3 style="background:#1A2B6B;color:white;padding:6pt 10pt;font-size:10pt;margin:0 0 8pt 0">II. DESCRIPCIÓN / FUNDAMENTACIÓN DE LA ASIGNATURA / MÓDULO</h3>
+  <p style="font-size:10pt;margin-bottom:14pt;line-height:1.6;text-align:justify">${getv('s2.descripcion')||'—'}</p>
+
+  <h3 style="background:#1A2B6B;color:white;padding:6pt 10pt;font-size:10pt;margin:0 0 8pt 0">III. NODO PROBLEMATIZADOR</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:14pt;font-size:10pt">
+    <tr><td style="border:1px solid #ccc;padding:5pt;width:25%;background:#EEF2FF;vertical-align:top"><b>Contexto:</b></td><td style="border:1px solid #ccc;padding:5pt;text-align:justify">${getv('s3.contexto')||'—'}</td></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF;vertical-align:top"><b>Pregunta central:</b></td><td style="border:1px solid #ccc;padding:5pt;font-style:italic">${getv('s3.pregunta')||'—'}</td></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF;vertical-align:top"><b>Propósito:</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s3.proposito')||'—'}</td></tr>
+  </table>
+
+  <h3 style="background:#1A2B6B;color:white;padding:6pt 10pt;font-size:10pt;margin:0 0 8pt 0">IV. COMPETENCIAS DE LA ASIGNATURA</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:14pt;font-size:10pt">
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF;vertical-align:top;width:35%"><b>A. Competencia General de la Carrera</b></td><td style="border:1px solid #ccc;padding:5pt;text-align:justify">${getv('s4.general')||'—'}</td></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF;vertical-align:top"><b>B. Competencias Específicas</b></td><td style="border:1px solid #ccc;padding:5pt"><ol style="padding-left:18pt;margin:0">${[1,2,3,4].filter(i=>getv('s4.e'+i)).map(i=>`<li style="margin-bottom:4pt">${getv('s4.e'+i)}</li>`).join('')||'<li>—</li>'}</ol></td></tr>
+  </table>
+
+  <h3 style="background:#1A2B6B;color:white;padding:6pt 10pt;font-size:10pt;margin:0 0 8pt 0">V. SABERES ESENCIALES</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:14pt;font-size:9.5pt">
+    <tr style="background:#1A2B6B;color:white"><th style="padding:6pt;border:1px solid #ccc;text-align:left">Bloque de Contenido</th><th style="padding:6pt;border:1px solid #ccc">SABER</th><th style="padding:6pt;border:1px solid #ccc">HACER</th><th style="padding:6pt;border:1px solid #ccc">SER</th><th style="padding:6pt;border:1px solid #ccc">CONVIVIR</th></tr>
+    ${state.s5blocks.map((b,i)=>`<tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF;vertical-align:top"><b>Bloque ${i+1}:</b> ${b.titulo||'—'}</td><td style="border:1px solid #ccc;padding:5pt;vertical-align:top">${b.saber||'—'}</td><td style="border:1px solid #ccc;padding:5pt;vertical-align:top">${b.hacer||'—'}</td><td style="border:1px solid #ccc;padding:5pt;vertical-align:top">${b.ser||'—'}</td><td style="border:1px solid #ccc;padding:5pt;vertical-align:top">${b.convivir||'—'}</td></tr>`).join('')}
+  </table>
+
+  <h3 style="background:#1A2B6B;color:white;padding:6pt 10pt;font-size:10pt;margin:0 0 8pt 0">VI. ESTRATEGIAS DE ENSEÑANZA Y APRENDIZAJE</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:14pt;font-size:10pt">
+    <tr style="background:#1A2B6B;color:white"><th style="padding:6pt;border:1px solid #ccc;text-align:left">Estrategia / Actividad</th><th style="padding:6pt;border:1px solid #ccc">Propósito Formativo</th><th style="padding:6pt;border:1px solid #ccc">Participación Estudiantil</th></tr>
+    ${[1,2,3].map(i=>`<tr><td style="border:1px solid #ccc;padding:5pt">${getv('s6.est'+i)||'—'}</td><td style="border:1px solid #ccc;padding:5pt">${getv('s6.prop'+i)||'—'}</td><td style="border:1px solid #ccc;padding:5pt">${getv('s6.part'+i)||'—'}</td></tr>`).join('')}
+  </table>
+
+  <h3 style="background:#1A2B6B;color:white;padding:6pt 10pt;font-size:10pt;margin:0 0 8pt 0">VII. PLANIFICACIÓN DIDÁCTICA / SECUENCIA DE UNIDADES</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:14pt;font-size:10pt">
+    <tr style="background:#1A2B6B;color:white"><th style="padding:6pt;border:1px solid #ccc;text-align:left;width:20%">Unidad</th><th style="padding:6pt;border:1px solid #ccc">Resultado de Aprendizaje</th><th style="padding:6pt;border:1px solid #ccc">Contenidos</th><th style="padding:6pt;border:1px solid #ccc">Actividades</th></tr>
+    ${state.s7units.map((u,i)=>`<tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF;vertical-align:top"><b>Unidad ${i+1}:</b><br>${u.titulo||'—'}</td><td style="border:1px solid #ccc;padding:5pt;vertical-align:top">${u.resultado||'—'}</td><td style="border:1px solid #ccc;padding:5pt;vertical-align:top">${u.contenidos||'—'}</td><td style="border:1px solid #ccc;padding:5pt;vertical-align:top">${u.actividades||'—'}</td></tr>`).join('')}
+  </table>
+
+  <h3 style="background:#1A2B6B;color:white;padding:6pt 10pt;font-size:10pt;margin:0 0 8pt 0">VIII. SISTEMA DE EVALUACIÓN POR COMPETENCIAS</h3>
+  <p style="font-size:9.5pt;margin-bottom:8pt">El sistema de evaluación está basado en el enfoque de <b>evaluación auténtica e integral del aprendizaje</b>, orientado al desarrollo y demostración de competencias.</p>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:8pt;font-size:9.5pt">
+    <tr style="background:#1A2B6B;color:white"><th style="padding:5pt;border:1px solid #ccc;text-align:left">Tipo de Evidencia</th><th style="padding:5pt;border:1px solid #ccc;text-align:left">Descripción</th></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF"><b>De conocimiento (SABER)</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s8.ev_conocimiento')||'—'}</td></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF"><b>De hacer (HACER)</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s8.ev_hacer')||'—'}</td></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF"><b>De ser y convivir (SER / CONVIVIR)</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s8.ev_ser')||'—'}</td></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF"><b>De producto</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s8.ev_producto')||'—'}</td></tr>
+  </table>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:8pt;font-size:9.5pt">
+    <tr style="background:#6AB04C;color:white"><th style="padding:5pt;border:1px solid #ccc;text-align:left">Momento</th><th style="padding:5pt;border:1px solid #ccc">Aplicación / Instrumentos</th></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EAF5E1"><b>Ev. Diagnóstica</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s8.diagnostica')||'—'}</td></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EAF5E1"><b>Ev. Formativa</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s8.formativa')||'—'}</td></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EAF5E1"><b>Ev. de Promoción</b></td><td style="border:1px solid #ccc;padding:5pt">${getv('s8.promocion')||'—'}</td></tr>
+  </table>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:14pt;font-size:9.5pt">
+    <tr style="background:#1A2B6B;color:white"><th style="padding:5pt;border:1px solid #ccc">Autoevaluación</th><th style="padding:5pt;border:1px solid #ccc">Coevaluación</th><th style="padding:5pt;border:1px solid #ccc">Heteroevaluación</th></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;text-align:center">${getv('s8.autoevaluacion')||'—'}</td><td style="border:1px solid #ccc;padding:5pt;text-align:center">${getv('s8.coevaluacion')||'—'}</td><td style="border:1px solid #ccc;padding:5pt;text-align:center">${getv('s8.heteroevaluacion')||'—'}</td></tr>
+  </table>
+
+  <h3 style="background:#1A2B6B;color:white;padding:6pt 10pt;font-size:10pt;margin:0 0 8pt 0">IX. RECURSOS DIDÁCTICOS</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:14pt;font-size:10pt">
+    <tr style="background:#1A2B6B;color:white"><th style="padding:5pt;border:1px solid #ccc;text-align:left">Tipo de Recurso</th><th style="padding:5pt;border:1px solid #ccc">Descripción / Ejemplo</th></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF">Material bibliográfico</td><td style="border:1px solid #ccc;padding:5pt">${getv('s9.bibliografico')||'—'}</td></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF">Recursos digitales</td><td style="border:1px solid #ccc;padding:5pt">${getv('s9.digitales')||'—'}</td></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF">Equipos y materiales</td><td style="border:1px solid #ccc;padding:5pt">${getv('s9.equipos')||'—'}</td></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF">Otros recursos</td><td style="border:1px solid #ccc;padding:5pt">${getv('s9.otros')||'—'}</td></tr>
+  </table>
+
+  <h3 style="background:#1A2B6B;color:white;padding:6pt 10pt;font-size:10pt;margin:0 0 8pt 0">X. BIBLIOGRAFÍA Y REFERENCIAS</h3>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:14pt;font-size:10pt">
+    <tr style="background:#1A2B6B;color:white"><th style="padding:5pt;border:1px solid #ccc;width:25%;text-align:left">Tipo</th><th style="padding:5pt;border:1px solid #ccc;text-align:left">Referencia (formato APA 7)</th></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF;vertical-align:top">Bibliografía básica</td><td style="border:1px solid #ccc;padding:5pt;white-space:pre-wrap">${getv('s10.basica')||'—'}</td></tr>
+    <tr><td style="border:1px solid #ccc;padding:5pt;background:#EEF2FF;vertical-align:top">Bibliografía complementaria</td><td style="border:1px solid #ccc;padding:5pt;white-space:pre-wrap">${getv('s10.complementaria')||'—'}</td></tr>
+  </table>
+
+  <br>
+  <table style="width:100%;font-size:10pt;margin-top:30pt">
+    <tr>
+      <td style="text-align:center;width:33%;padding-top:40pt;border-top:1px solid #333">${d.docente||'Docente'}<br><small>Firma del Docente</small></td>
+      <td style="text-align:center;width:33%;padding-top:40pt;border-top:1px solid #333">Director/a de Carrera<br><small>Firma y Sello</small></td>
+      <td style="text-align:center;width:33%;padding-top:40pt;border-top:1px solid #333">Vicerrectorado Académico<br><small>Firma y Sello</small></td>
+    </tr>
+  </table>
+  <p style="text-align:center;font-size:8pt;color:#888;margin-top:16pt;border-top:1px solid #eee;padding-top:8pt">Universidad de los Andes – UNANDES · Sílabo Institucional / Plan de Asignatura · ${getDate()}</p>`;
+}
+
+function downloadWord(){
+  const body = buildDocHTML(true);
+  const html=`<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><meta charset='utf-8'><title>Sílabo - ${getv('s1.asignatura')}</title>
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>90</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->
+  <style>body{font-family:Calibri,Arial;margin:1in}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:5pt;vertical-align:top}h3{font-family:Arial;font-size:11pt}</style>
+  </head><body>${body}</body></html>`;
+  const blob=new Blob(['\ufeff'+html],{type:'application/msword;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  const asigNom=(getv('s1.asignatura')||'Asignatura').replace(/\s+/g,'_');const docNom=(state.docente||'Docente').replace(/\s+/g,'_');a.download=`Silabo_${asigNom}_${docNom}.doc`;
+  a.click();URL.revokeObjectURL(url);
+  document.getElementById('modal').classList.remove('show');
+}
+
+function downloadHTML(){
+  const body=buildDocHTML(false);
+  const html=`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Sílabo – ${getv('s1.asignatura')}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <style>body{font-family:'Source Sans 3',Calibri,sans-serif;max-width:820px;margin:0 auto;padding:32px;color:#1A2535;font-size:13px;line-height:1.6}table{width:100%;border-collapse:collapse;margin-bottom:14px}td,th{border:1px solid #ccc;padding:5px 8px;vertical-align:top}h3{margin:0 0 8px 0}@media print{body{padding:0.5in}}</style>
+  </head><body>${body}</body></html>`;
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`Silabo_${(getv('s1.asignatura')||'Asignatura').replace(/\s+/g,'_')}_${(state.docente||'Docente').replace(/\s+/g,'_')}.html`;
+  a.click();URL.revokeObjectURL(url);
+  document.getElementById('modal').classList.remove('show');
+}
+
+
+
+// ── DYNAMIC BLOCKS ──
+function addBlock(){
+  state.s5blocks.push({titulo:'',saber:'',hacer:'',ser:'',convivir:''});
+}
+function removeBlock(i){
+  if(state.s5blocks.length>1) state.s5blocks.splice(i,1);
+  save(); render();
+}
+function renderBlocks(){
+  const colors=['','g','o','p','','g','o','p'];
+  return state.s5blocks.map((b,i)=>`
+    <div class="block ${colors[i%4]}">
+      <div class="block-title" style="display:flex;justify-content:space-between;align-items:center">
+        <span>📘 Bloque ${i+1}</span>
+        ${state.s5blocks.length>1?`<button onclick="removeBlock(${i})" style="background:none;border:none;color:#C62828;cursor:pointer;font-size:13px;font-weight:600">✕ Eliminar</button>`:''}
+      </div>
+      <div class="field-group"><label class="field-label">Título del bloque</label>
+        <p class="field-hint">Eje temático principal. Ej: "Fundamentos de la Comunicación Organizacional"</p>
+        <input type="text" value="${b.titulo}" placeholder="Ej: Fundamentos teóricos y epistemológicos de..." oninput="state.s5blocks[${i}].titulo=this.value;save()">
+      </div>
+      <div class="grid2">
+        <div class="field-group"><label class="field-label">SABER (Conocer)</label>
+          <p class="field-hint">Conceptos, teorías y principios que el estudiante debe adquirir.</p>
+          <textarea style="min-height:70px" placeholder="Ej: Conceptos fundamentales de..., Teorías de..., Principios de..." oninput="state.s5blocks[${i}].saber=this.value;save()">${b.saber}</textarea>
+        </div>
+        <div class="field-group"><label class="field-label">HACER (Aplicar)</label>
+          <p class="field-hint">Habilidades prácticas que debe demostrar.</p>
+          <textarea style="min-height:70px" placeholder="Ej: Aplicar herramientas de..., Elaborar..., Resolver problemas de..." oninput="state.s5blocks[${i}].hacer=this.value;save()">${b.hacer}</textarea>
+        </div>
+        <div class="field-group"><label class="field-label">SER (Actitudes / Valores)</label>
+          <p class="field-hint">Valores y actitudes individuales esperadas.</p>
+          <textarea style="min-height:70px" placeholder="Ej: Responsabilidad, ética profesional, disciplina..." oninput="state.s5blocks[${i}].ser=this.value;save()">${b.ser}</textarea>
+        </div>
+        <div class="field-group"><label class="field-label">CONVIVIR (Habilidades sociales)</label>
+          <p class="field-hint">Comportamientos colaborativos e interpersonales.</p>
+          <textarea style="min-height:70px" placeholder="Ej: Trabajo en equipo, respeto a la diversidad..." oninput="state.s5blocks[${i}].convivir=this.value;save()">${b.convivir}</textarea>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ── DYNAMIC UNITS ──
+function addUnit(){
+  state.s7units.push({titulo:'',resultado:'',contenidos:'',actividades:''});
+}
+function removeUnit(i){
+  if(state.s7units.length>1) state.s7units.splice(i,1);
+  save(); render();
+}
+function renderUnits(){
+  const colors=['','g','o','p','','g','o','p'];
+  return state.s7units.map((u,i)=>`
+    <div class="block ${colors[i%4]}">
+      <div class="block-title" style="display:flex;justify-content:space-between;align-items:center">
+        <span>📘 Unidad ${i+1}</span>
+        ${state.s7units.length>1?`<button onclick="removeUnit(${i})" style="background:none;border:none;color:#C62828;cursor:pointer;font-size:13px;font-weight:600">✕ Eliminar</button>`:''}
+      </div>
+      <div class="field-group"><label class="field-label">Título de la Unidad</label>
+        <input type="text" value="${u.titulo}" placeholder="Ej: Fundamentos y contexto de..." oninput="state.s7units[${i}].titulo=this.value;save()">
+      </div>
+      <div class="field-group"><label class="field-label">Resultado de Aprendizaje</label>
+        <div style="background:#e8f4fe;border:1px solid #90caf9;border-radius:6px;padding:8px 14px;margin-bottom:6px;font-size:12px;color:#1a3a6b">
+          <strong>📐 Fórmula:</strong> <code style="background:#fff;padding:2px 5px;border-radius:4px">El estudiante + Verbo + Objeto + Finalidad + Estándar de calidad</code><br>
+          <span style="font-style:italic;margin-top:4px;display:block"><strong>Ej:</strong> "El estudiante <u>analiza</u> los fundamentos de gestión financiera para aplicarlos en contextos reales, con rigor técnico."</span>
+        </div>
+        <input type="text" value="${u.resultado}" placeholder="El estudiante [verbo] [objeto] para [finalidad], con [estándar de calidad]." oninput="state.s7units[${i}].resultado=this.value;save()">
+      </div>
+      <div class="field-group"><label class="field-label">Contenidos Principales</label>
+        <p class="field-hint">Enumere los temas, subtemas o conceptos que se desarrollarán.</p>
+        <textarea style="min-height:70px" placeholder="Ej: 1. Introducción al concepto, 2. Principios básicos, 3. Contextualización..." oninput="state.s7units[${i}].contenidos=this.value;save()">${u.contenidos}</textarea>
+      </div>
+      <div class="field-group"><label class="field-label">Actividades y Estrategias de Aprendizaje</label>
+        <p class="field-hint">Describa las actividades planificadas para esta unidad.</p>
+        <textarea style="min-height:70px" placeholder="Ej: Clases expositivas, talleres grupales, análisis de casos prácticos..." oninput="state.s7units[${i}].actividades=this.value;save()">${u.actividades}</textarea>
+      </div>
+    </div>`).join('');
+}
+
+// ── PDF DOWNLOAD ──
+async function downloadPDF(){
+  document.getElementById('modal').classList.remove('show');
+  const asig = (getv('s1.asignatura')||'Asignatura').replace(/\s+/g,'_');
+  const doc_name = getv('docente')||state.docente||'Docente';
+  const filename = 'Silabo_'+asig+'_'+doc_name.replace(/\s+/g,'_')+'.pdf';
+
+  // Build a clean print-ready HTML and open in new window for user to print-to-PDF
+  const body = buildDocHTML(false);
+  const printHTML = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+  <title>${filename}</title>
+  <style>
+    body{font-family:Calibri,Arial,sans-serif;margin:0.6in;color:#1A2535;font-size:11pt;line-height:1.5}
+    table{width:100%;border-collapse:collapse;margin-bottom:10pt;font-size:9.5pt}
+    td,th{border:1px solid #ccc;padding:4pt 6pt;vertical-align:top}
+    h3{font-size:10pt;margin:0 0 6pt 0}
+    img{max-height:70px}
+    @page{margin:0.6in;size:letter}
+    @media print{
+      body{margin:0}
+      .no-print{display:none}
+    }
+  </style>
+  </head><body>
+  <div class="no-print" style="background:#1A2B6B;color:white;padding:12px 20px;text-align:center;margin-bottom:20px;border-radius:8px;font-family:Arial">
+    📄 Para guardar como PDF: <strong>Ctrl+P</strong> (o Cmd+P en Mac) → Destino: <strong>"Guardar como PDF"</strong> → Guardar
+    <br><small>El archivo se llamará: <em>${filename}</em></small>
+  </div>
+  ${body}</body></html>`;
+
+  const w = window.open('','_blank');
+  w.document.write(printHTML);
+  w.document.close();
+  setTimeout(()=>w.print(),800);
+}
+
+// ── CARRERAS DATA ──
+const CARRERAS_DATA = {
+  'Licenciatura': {
+    'Facultad de Gastronomía y Hotelería': ['Gastronomía y Hotelería'],
+    'Facultad de Ingeniería y Tecnología': ['Ingeniería en Mecánica Automotriz','Ingeniería de Sistemas','Ingeniería Autotrónica'],
+    'Facultad de Derecho y Ciencias Sociales': ['Derecho','Educación Parvularia'],
+    'Facultad de Negocios y Ciencias Empresariales': ['Diseño Textil y Moda','Ingeniería Comercial','Administración de Empresas','Marketing','Comercio Internacional','Contaduría Pública'],
+    'Facultad de Ciencias de la Salud': ['Medicina','Odontología','Optometría']
+  },
+  'Técnico Superior': {
+    'Área de Ciencias Sociales y Educación': ['Educación Parvularia'],
+    'Área de Ciencias de la Salud': ['Imagenología']
+  }
+};
+
+function updateCarreras(){
+  const nivel = state.s1.nivel_acad || '';
+  const facultad = state.s1.facultad || '';
+  const selFac = document.getElementById('sel-facultad');
+  const selCar = document.getElementById('sel-carrera');
+  if(!selFac || !selCar) return;
+
+  // Update facultades
+  const facultades = nivel ? Object.keys(CARRERAS_DATA[nivel]||{}) : [];
+  selFac.innerHTML = '<option value="">Seleccione la facultad...</option>' +
+    facultades.map(f=>`<option ${state.s1.facultad===f?'selected':''}>${f}</option>`).join('');
+
+  // Update carreras
+  const carreras = (nivel && facultad && CARRERAS_DATA[nivel] && CARRERAS_DATA[nivel][facultad]) 
+    ? CARRERAS_DATA[nivel][facultad] : [];
+  selCar.innerHTML = carreras.length
+    ? '<option value="">Seleccione la carrera...</option>' + carreras.map(c=>`<option ${state.s1.carrera===c?'selected':''}>${c}</option>`).join('')
+    : '<option value="">Primero seleccione nivel y facultad...</option>';
+}
+
+// Call after render to populate dropdowns
+const _origRender = render;
+render = function(){
+  _origRender();
+  if(state.step===1){
+    setTimeout(updateCarreras, 50);
+  }
+};
+
+render();
+</script>
+</body></html>
